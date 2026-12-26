@@ -14,8 +14,6 @@ const SONG={
  march:{bpm:118,mel:J(seq(PRE),seq(KO('A4:1')),seq(KO('A4:.75 A4:.25'))),ch:[...cP,...cK,...cK],lead:'brass',kit:'march',comp:'umpa',vol:.75},
  walk:{bpm:98,mel:J(seq(KO('A4:1')),seq(KO('A4:.75 A4:.25')),seq(PRE)),ch:[...cK,...cK,...cP],lead:'reed',kit:'',comp:'pluck',vol:.6},
  dusk:{bpm:72,mel:J(seq(KO('A4:1')),seq(KO('-:1'))),ch:[...cK,...cK],lead:'harp',kit:'',comp:'pad',vol:.6},
- // voices only, for the festival chapter (tools/uta.py): one voice, some more, then everybody
- uta:{bpm:92,mel:seq(KO('A4:1')),ch:Array(17).fill('D'),lead:'reed',kit:'',comp:'',vol:.6},
  race:{bpm:150,mel:J(seq(KO('A4:1')),seq(PRE)),ch:[...cK,...cP],lead:'brass',kit:'march',comp:'umpa',vol:.62},
  // the crimson hour: the same first notes, turned to the minor and slowed until they limp
  oni:{bpm:84,mel:seq('D4:1 D4:1 D4:1 D4:1 | D4:1 C4:.5 Bb3:.5 A3:2 | -:4 | -:4 | D4:1 D4:1 D4:1 D4:1 | F4:1 D4:.5 C4:.5 D4:2 | -:4 | -:3 A3:1'),ch:['Dm','Dm','Gm','Dm','Dm','Gm','Dm','Dm'],lead:'pluckm',kit:'taiko',comp:'drone',vol:.7},
