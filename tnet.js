@@ -1,6 +1,6 @@
 // Playing against a friend. Each phone decides about the ball that is coming towards it: whether it is hit, missed or out.
 // Only latest states travel, never streams, so a lost message is repaired by the next one.
-import {Match,FOE,throwBall,ballAt} from './tmatch.js';
+import {Match,FOE,TECH,own,throwBall,ballAt} from './tmatch.js';
 const num=(v,a,b,d=0)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d},r3=v=>Math.round(v*1000)/1000,now=()=>performance.now()/1000;
 export const word=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'').slice(0,8);
 export const nick=s=>String(s??'').replace(/[\p{C}<>]/gu,'').trim().slice(0,10)||'あいて';
@@ -17,9 +17,9 @@ export async function connect(w,me){const N=await room();if(!N)throw{code:'none'
   const un=[R.onPeers(c=>look(c.peers),()=>{dead=true})];L.send({},true);return L}
 // ---- a match whose far side is moved by the other phone
 const KI=new Set(['d','l','s','m','x','v','w']);
-const flip=b=>{if(!b)return null;const q={x0:-num(b.x0,-9,9),z0:-num(b.z0,-1,17,12),h0:num(b.h0,.1,3,1),x1:-num(b.x1,-9,9),z1:-num(b.z1,-17,0,-9),T:num(b.T,.35,3,1),kind:KI.has(b.kind)?b.kind:'d',cv:-num(b.cv,-3,3),by:-1};return throwBall({x:q.x0,z:q.z0,h:q.h0},q.x1,q.z1,q.T,q.kind,q.cv)};
+const flip=b=>{if(!b)return null;const q={x0:-num(b.x0,-9,9),z0:-num(b.z0,-1,17,12),h0:num(b.h0,.1,3,1),x1:-num(b.x1,-9,9),z1:-num(b.z1,-17,0,-9),T:num(b.T,.35,3,1),kind:KI.has(b.kind)?b.kind:'d',cv:-num(b.cv,-4,4),by:-1};return throwBall({x:q.x0,z:q.z0,h:q.h0},q.x1,q.z1,q.T,q.kind,q.cv)};
 export class NetMatch extends Match{
-  constructor(link,racket,round){super({foe:4,racket});this.o={...FOE[4],n:link.foe.n,to:2,sup:1,assist:.45};this.online=1;this.link=link;this.round=round;this.srv=link.first==(round%2==1)?0:1;this.op={...this.op,x:-1,z:-12.3};this.rx=null;this.q=0;this.got=0;this.out={};this.box=[]}
+  constructor(link,racket,round,tech='base'){super({foe:4,racket,tech});this.o={...FOE[4],n:link.foe.n,to:2,sup:1,assist:.45};this.online=1;this.link=link;this.round=round;this.srv=link.first==(round%2==1)?0:1;this.op={...this.op,x:-1,z:-12.3};this.rx=null;this.q=0;this.got=0;this.out={};this.box=[]}
   pack(){const m=this.me,o=this.out;return{r:this.round,m:[r3(m.x),r3(m.z),r3(m.sp),r3(m.st),Math.round(this.pow[0]),m.type?1:0,this.toss==null?-1:r3(this.toss)],s:o.s||null,p:o.p||null,j:this.jo||null}}
   // a short word for the other player: only the newest one counts
   shout(i){this.jo=[(this.jo?.[0]||0)+1,i];this.link.send(this.pack(),true)}
@@ -34,9 +34,9 @@ export class NetMatch extends Match{
   setup(){const o={...this.op};super.setup();if(this.rx)Object.assign(this.op,{x:o.x,z:o.z})}
   serveTick(d,I){if(this.srv==0){super.serveTick(d,I);return}const t=this.rx?.toss??-1;if(t<0){this.st=Math.min(this.st+d,.3);this.tossed=0}else{this.st=.45+Math.min(1.15,t/.78)*.68;if(!this.tossed){this.tossed=1;this.emit('otoss')}}this.me.sp=0;const m=this.me;m.x=Math.max(-5.5,Math.min(5.5,m.x+(I.x||0)*d*3));m.z=Math.max(10.5,Math.min(14.6,m.z+(I.y||0)*d*3));if(I.up){this.upq=null;m.type=null;m.hold=0}}
   // our own shot leaves: tell the other side, and let it fly a little longer here so that the answer arrives in time
-  shoot(by,b,o={}){super.shoot(by,b,o);if(by==0){this.stretch=b.T/(b.T+Math.min(.55,this.link.rtt));this.out.s={k:'s',q:this.next_(),b:{x0:r3(b.x0),z0:r3(b.z0),h0:r3(b.h0),x1:r3(b.x1),z1:r3(b.z1),T:r3(b.T),kind:b.kind,cv:r3(b.cv||0)},i:{just:!!o.just,sup:!!o.sup,smash:!!o.smash,serve:!!o.serve,weak:!!o.weak,counter:!!o.counter,pow:r3(o.pow||0),kind2:o.kind2||''}};this.link.send(this.pack(),true)}}
+  shoot(by,b,o={}){super.shoot(by,b,o);if(by==0){this.stretch=b.T/(b.T+Math.min(.55,this.link.rtt));this.out.s={k:'s',q:this.next_(),b:{x0:r3(b.x0),z0:r3(b.z0),h0:r3(b.h0),x1:r3(b.x1),z1:r3(b.z1),T:r3(b.T),kind:b.kind,cv:r3(b.cv||0)},i:{just:!!o.just,sup:!!o.sup,smash:!!o.smash,serve:!!o.serve,weak:!!o.weak,counter:!!o.counter,pow:r3(o.pow||0),kind2:o.kind2||'',tech:o.sup?o.tech||'':''}};this.link.send(this.pack(),true)}}
   next_(){return this.q=Math.max(this.q,this.got)+1}
-  came(e){const b=flip(e.b);if(!b)return;const i=e.i||{};this.op.side=Math.sign(b.x0-this.op.x)||1;this.q=Math.max(this.q,e.q);this.shoot(1,b,{just:!!i.just,sup:!!i.sup,smash:!!i.smash,serve:!!i.serve,weak:!!i.weak,pow:num(i.pow,0,1.2),kind2:KI.has(i.kind2)?i.kind2:'d'})}
+  came(e){const b=flip(e.b);if(!b)return;const i=e.i||{};this.op.side=Math.sign(b.x0-this.op.x)||1;this.q=Math.max(this.q,e.q);const t=i.sup&&Object.hasOwn(TECH,String(i.tech))?i.tech:'';own(b,t,-1);this.shoot(1,b,{tech:t,just:!!i.just,sup:!!i.sup,smash:!!i.smash,serve:!!i.serve,weak:!!i.weak,pow:num(i.pow,0,1.2),kind2:KI.has(i.kind2)?i.kind2:'d'})}
   judge(){if(this.by==1){super.judge();return}const b=this.b;if(!this.bounced&&this.now>=b.T){this.bounced=1;this.emit('bounce',{x:b.x1,z:b.z1,out:false,kind:b.kind})}if(this.now>9){this.now=9}}
   moveMe(d,I){if(this.by==0)this.now-=d*(1-(this.stretch||1));super.moveMe(d,I)}
   // only the side the ball came to may say how the point ended
