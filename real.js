@@ -2,7 +2,8 @@
 // Two people in the dining-hall queue (udon and curry) watch every day and take the club for one course or another. In the last chapter they come over.
 import {cage} from './lunch.js';
 import {mass} from './mass.js';
-export const CHR=[['集合','昼','だれも来ない'],['大隈さん','昼','漫才の相方が、まったく動じない'],['インタビュー調査法','昼','課題で話を聞きに来た人'],['そろった','昼','副隊長と軍師と特攻隊長と、あと1人'],['ラケットは','朝','t;Mの練習に、網を持ってきた'],['売らない','夕','とこ祭の看板を運ぶ'],['送別会','夕','まだいる'],['春','昼','だいと、帰る'],['超えた','昼','とこ祭の日']];
+import {classroom,plaza} from './school.js';
+export const CHR=[['集合','昼','だれも来ない'],['大隈さん','昼','漫才の相方が、まったく動じない'],['インタビュー調査法','昼','課題で話を聞きに来た人'],['そろった','昼','副隊長と軍師と特攻隊長と、あと1人'],['ラケットは','朝','t;Mの練習に、網を持ってきた'],['売らない','夕','とこ祭の看板を運ぶ'],['送別会','夕','まだいる'],['春','昼','だいと、帰る'],['授業中','昼','教室が、なんかおかしい'],['超えた','昼','とこ祭の日']];
 export function real(K){const{A,P,view,talk,band,cast,W,until,sec,reach,goal,sub,item,say,ask,book,bring,walk,follow,stand,beside,card,fade,catchN}=K,C=[];
   const gear=(id,on)=>{const m=cast.get(id).m;if(m.net)m.net.visible=on;if(m.straw)m.straw.visible=on},kit=(...L)=>L.forEach(id=>gear(id,true));
   const PIN=(k,x,y,r)=>A.pin(k,...W(x,y),r),front=()=>{for(const q of[['min',313,1420,5],['abura',326,1421,5],['mon',330,1424,3],['shio',318,1426,3],['suji',324,1427,4]])PIN(...q)};
@@ -11,7 +12,7 @@ export function real(K){const{A,P,view,talk,band,cast,W,until,sec,reach,goal,sub
   const free=()=>{A.unpin();box.empty();for(let i=0;i<3;i++){const b=A.pin(['mon','shio','ageha'][i],P.x,P.z,0),x=P.x,z=P.z;b.up=99;b.path=q=>[x+Math.sin(q*1.3+i*2)*(.4+q*.35),z+Math.cos(q*1.1+i*2)*(.4+q*.3)+q*.3,1.2+q*(.9+i*.15)]}A.se('fresh')};
   let box=null;K.S.box=()=>box;const start=(X,Y,h)=>{A.as='あさと';if(!box){box=cage();box.scale.setScalar(.92);box.position.set(-.235,.93,.04);box.rotation.y=Math.PI/2;A.man().body.add(box)}box.empty();box.visible=true;K.S.kept=e=>box.put(e.k,e.mm);stand(X,Y,h)};
   const day=async(n,f)=>{await fade(()=>{A.unpin();f()});A.toast(`${n}日目`,'',1500)};
-  const queue=(X=345,Y=1427)=>{const a=bring('toorib',X,Y),b=bring('tooric',X+2.4,Y+.6);a.look=b.look=P;return a};
+  const queue=(X=345,Y=1427,hat=false)=>{gear('toorib',hat);gear('tooric',hat);const a=bring('toorib',X,Y),b=bring('tooric',X+2.4,Y+.6);a.look=b.look=P;return a};
   const U=(t,o)=>say('toorib',t,o),R=(t,o)=>say('tooric',t,o),AS=(t,o)=>say('me',t,o),RY=(t,o)=>say('ryoma',t,o),TS=(t,o)=>say('tsuka',t,o),KO=(t,o='grin')=>say('kouki',t,{kind:'shout',face:'grin',...(typeof o=='string'?{}:o)}),DA=t=>say('daito',t,{kind:'shout',face:'grin'}),HI=(t,o)=>say('hito',t,o);
   // ================= 1
   C[0]=async()=>{A.setT('noon');start(341,1424,0);band.play('walk');await card('ぼくらの話 1','集合');
@@ -82,11 +83,30 @@ export function real(K){const{A,P,view,talk,band,cast,W,until,sec,reach,goal,sub
     const it=item(341,1423,'麦わら帽子と、網',0xffd75e,.5);goal('大隈像の前の、帽子と網をとる');await until(()=>it.got);goal('');await fade(()=>{A.unpin();start(341,1425,0);['ryoma','tsuka','kouki','daito','hito'].forEach((id,i)=>{bring(id,[345,337,349,353,333][i],1421.8).look=P});bring('fresh',341,1421.8).look=P;gear('fresh',true);queue(334,1427.6)});A.se('stamp');
     await U('また人ふえてる');await R('あれ、単位出ないんだよ');await U('出ないのに、あんないるの？','shock');await R('行く？','smile');await U('うどん、のびる');await R('もう食べたじゃん','calm');await U('……見学だけ','shy');await walk('toorib',[[338,1424.6]],1.5);await U('すいません、見学だけ');await RY('みんな、そう言ってた','smile');await AS('集合ー');await KO('全員います！！',{ge:'cheer'});
     await done(7,'参加者　9人\n備考　2人は見学')};
-  // ================= 9: bigger than the festival
-  C[8]=async()=>{A.setT('noon');start(361,1352,.1);band.play('walk');const L=['ryoma','tsuka','kouki'];kit(...L,'daito','hito','fresh','iin');const[cx,cz]=W(341,1422.6),m=mass(A,cx,cz);m.g.visible=false;K.S.extra=m.g;K.scene.add(m.g);K.S.quiet=true;A.alone(true);until(dt=>{m.tick(dt,A.cam3());return false});
-    bring('ryoma',364,1349).look=P;bring('tsuka',358,1348).look=P;await card('ぼくらの話 9','超えた');A.toast('何年かあと','とこ祭の日',1900);
-    await RY('今日、静かじゃない？');await TS('とこ祭なのにね');await RY('屋台も、だれもいないし');await TS('おなかすいたのに','sad');follow('ryoma','tsuka');
-    await reach('大隈像の前へ行く',341,1424.5,5);const F=[-.9,-.436],at=(f,q)=>[P.x+F[0]*f-F[1]*q,P.z+F[1]*f+F[0]*q],turn=()=>{P.h=Math.atan2(...F);view.yaw=P.h+Math.PI};await fade(()=>{start(341,1422.2,0);turn();m.g.visible=true;[['ryoma',1.3],['tsuka',-1.3],['daito',2.5],['hito',-2.5]].forEach(([id,q])=>{const a=at(-.3,q),o=bring(id,341,1422.2);o.x=a[0];o.z=a[1];o.h=P.h;o.look=null})});
+  // ================= 9: the whole lecture room in straw hats
+  const tell=(n,x,y,z,t,d=1.8)=>A.talk.chat({head3:()=>({x,y,z,clone(){return this}}),name:n,x,y,z},t,d),wide=(p,l,f=62)=>c=>{if(c.fov!=f){c.fov=f;c.updateProjectionMatrix()}c.position.set(...p);c.lookAt(...l)};
+  const px=x=>(x-W(0,0)[0])/(W(1,0)[0]-W(0,0)[0]),py=z=>(z-W(0,0)[1])/(W(0,1)[1]-W(0,0)[1]);
+  C[8]=async()=>{A.setT('noon');const rm=classroom(A,K.scene),y=rm.y,q=(x,z)=>rm.at(x,z),on=(id,x,z,h=Math.PI)=>{const a=bring(id,...(([u,v])=>[px(u),py(v)])(q(x,z)));a.x=q(x,z)[0];a.z=q(x,z)[1];a.y=y;a.h=h;return a},cut=(p,l,f)=>{K.S.cam=p&&wide([q(p[0],p[2])[0],y+p[1],q(p[0],p[2])[1]],[q(l[0],l[2])[0],y+l[1],q(l[0],l[2])[1]],f)};
+    K.S.wipe=()=>rm.remove();K.S.quiet=true;A.alone(true);until(dt=>{rm.tick(dt,A.cam3());return false});kit('ryoma','tsuka','kouki','toorib','tooric','sensei');gear('fresh',false);
+    const[mx,mz]=q(0,3.3);start(px(mx),py(mz),0);P.x=mx;P.z=mz;P.y=y;P.h=Math.PI;view.yaw=0;on('sensei',.4,-5.2,0);const sit=(id,x,z)=>{const a=on(id,x,z);a.sit=true;return a};sit('ryoma',1.45,3.1);sit('tsuka',-1.45,3.1);sit('toorib',1.45,5);sit('tooric',2.5,5);band.play('walk');
+    cut([1.6,2,-5.9],[-.2,1,1.5],66);await card('ぼくらの話 9','授業中');await sec(1);await say('sensei','出席をとります。呼ばれた人は、手をあげてください');rm.m.jump(...q(0,-4));A.se('clap');tell('みんな',q(-1,0)[0],y+2.3,q(0,-.5)[1],'はーーい');await sec(1.6);await say('sensei','網じゃなくて、手で','calm');cut();
+    await say('sensei','あさとさん');goal('網をあげて、返事をする');await until(()=>P.sw>0&&!A.busy());goal('');A.talk.chat(A.me,'はい',1.2);await sec(1.2);await say('sensei','手で');await AS('手は、網でふさがってます');await say('sensei','ですよね。わたしもです','calm');
+    await TS('黒板の右、見える？');await RY('先生が網おいてくれたら、見える','calm');await say('sensei','あ、ごめん','shy');
+    await RY('ねえ、前の人、寝てる？');cut([-1.5,1.75,1.7],[1.7,1.05,2.35],52);rm.zz(1);await TS('寝てる。さっきから、網がちょっとずつこっち来てる');await sec(2);A.se('got');cut();await RY('入った','sad');
+    await U('これ、何の授業だっけ','def');await R('行動観察法');await U('だれを観察するの');await R('あの人じゃない？',{ge:'point'});const f=on('fresh',0,-1.9,Math.PI);f.h=0;await sec(.3);cut([.9,1.7,-4.6],[-.1,1.2,0],54);await say('sensei','そこの人。その格好は、なんですか','serious');await say('fresh','え、ふつうの服です','shock');await say('sensei','いま、授業中なので');await say('fresh','すいません……','sad');cut();const k=on('kouki',-.5,-1,0);k.look=f;await KO('余ってます！！',{ge:'give'});gear('fresh',true);A.se('stamp');A.toast('新入生','出席　○',1500);
+    {const b=A.pin('mon',...q(0,1),0);b.path=t=>{const v=q(.55*Math.sin(t*.9),.7+1.3*Math.sin(t*.55));return[...v,y-A.floorAt(...v,-99)+1.35+.2*Math.sin(t*2)]};b.t=0}await sec(.6);tell('みんな',q(-1,0)[0],y+2.3,q(0,0)[1],'あ、チョウ');rm.m.jump(...q(0,1));await sec(1.2);await say('sensei','すわってください。授業中です','serious');await say('sensei','……1匹だけですよ','shy');await catchN(any,1,'教室のチョウを、とる');rm.m.jump(P.x,P.z);A.se('clap');tell('みんな',P.x,y+2.4,P.z-2.5,'おおーー');await sec(1.5);await say('sensei','いまの、リアペに書いといてください','calm');
+    A.se('chime');await sec(1);await say('sensei','はい、12時20分です。集合');await RY('え、先生も来るんですか','shock');await say('sensei','サークル、入ってるので','calm');await TS('先輩ですか');await say('sensei','1年です','shy');
+    await done(8,'出席　全員\n備考　先生は、1年目')};
+  // ================= 10: bigger than the festival
+  C[9]=async()=>{A.setT('noon');start(361,1352,.1);band.play('walk');const L=['ryoma','tsuka','kouki'];kit(...L,'daito','hito','fresh','iin');gear('daito',false);let hall=plaza(A,K.scene);K.S.wipe=()=>hall.remove();K.S.quiet=true;A.alone(true);until(dt=>{hall?.tick(dt,A.cam3());return!hall});band.play('march');start(500,1019.5,-1.6);view.yaw=Math.PI/2;P.h=-Math.PI/2;kit('toorib','tooric','sensei');
+    bring('ryoma',502.4,1017.6).look=P;bring('tsuka',502.4,1021.4).look=P;await card('ぼくらの話 10','超えた');A.toast('何年かあと','とこ祭の日',1900);await RY('今年、仮装、多くない？');await TS('全員、同じ仮装だけどね','calm');follow('ryoma','tsuka');
+    const ud=bring('toorib',479,1015);bring('tooric',481.4,1016).look=ud;ud.look=cast.get('tooric');await reach('屋台を見てまわる',481,1019,3);await U('焼きそば、買ってきて');await R('いいよ。どこ並んでんの');await U('わかんない。だれが店員？');await R('麦わら帽子の人じゃない？','calm');await U('全員じゃん','shock');
+    const t=bring('sensei',455.5,1046);[t.x,t.z,t.y]=[hall.stage[0],hall.stage[1]-.6,hall.stage[2]];t.h=Math.PI;await reach('ステージのほうへ行く',461,1031,3.5);A.talk.chat(t,'あーー、あーー',2);await TS('ステージの人、うちの人？');await RY('いや、先生');await TS('網、どうすんだろ、歌うとき',{ge:'think'});await say('sensei','マイクです','serious');
+    const w0=beside('iin',2.2,.6);w0.look=P;await say('iin','ねえ！　どこ見ても、虫取りの人しかいないんだけど！','angry');await AS('いつもどおりじゃん');await say('iin','とこ祭なの！　今日は！',{kind:'shout',face:'angry'});await RY('自分もかぶってるじゃん','calm');await say('iin','これは、配られたから','shy');beside('kouki',2.2,-.7);await KO('配りました！！');
+    await say('iin','あと、1人だけ、ふつうの服の人がいるらしくて');await RY('不審者じゃん','shock');const d0=bring('daito',446,1010,2);d0.look=P;goal('ふつうの服の人を、さがす');sub('帽子も網もない人');let tt=0;await until(dt=>{tt+=dt;if(tt>14&&!K.S.goal){K.S.goal={x:d0.x,z:d0.z,r:3};sub('印のところ')}return Math.hypot(P.x-d0.x,P.z-d0.z)<3.2&&!A.busy()});goal('');
+    await DA('網、忘れました！！');await RY('また？','shock');await DA('日本って、こんなでしたっけ！！');await TS('だいたい、こんな感じ','calm');beside('kouki',2.3,.9);await KO('余ってます！！',{ge:'give'});gear('daito',true);A.se('stamp');A.toast('だいと','合流',1500);
+    const w1=beside('iin',2.3,-.8);w1.look=P;await say('iin','これ、もう、どっちの祭りかわかんないよ','sad');await AS('じゃあ、集合かけていい？');await say('iin','え、いま？','shock');await AS('12時20分だから');
+    let m;const[cx,cz]=W(341,1422.6);const F=[-.9,-.436],at=(f,q)=>[P.x+F[0]*f-F[1]*q,P.z+F[1]*f+F[0]*q],turn=()=>{P.h=Math.atan2(...F);view.yaw=P.h+Math.PI};await fade(()=>{hall.remove();hall=null;K.S.wipe=null;['toorib','tooric','sensei','iin','kouki'].forEach(id=>bring(id,300,1300));start(341,1422.2,0);turn();m=mass(A,cx,cz);K.S.extra=m.g;K.scene.add(m.g);until(dt=>{m.tick(dt,A.cam3());return false});[['ryoma',1.3],['tsuka',-1.3],['daito',2.5],['hito',-2.5]].forEach(([id,q])=>{const a=at(-.3,q),o=bring(id,341,1422.2);o.x=a[0];o.z=a[1];o.h=P.h;o.look=null})});
     // the first morning again, seen from above
     const y0=P.y;let u=0,front1=true;K.S.cam=c=>{if(front1){const a=at(2.5,-.5),b=at(0,0);if(c.fov!=46){c.fov=46;c.updateProjectionMatrix()}c.position.set(a[0],y0+1.35,a[1]);c.lookAt(b[0],y0+1.45,b[1]);return}const k=Math.min(1,u),e=k*k*(3-2*k);if(c.fov!=62){c.fov=62;c.updateProjectionMatrix()}const a=at(-3.3-e*4.7,.5*(1-e)),b=at(1+e*7,0);c.position.set(a[0],y0+1.9+e*5.6,a[1]);c.lookAt(b[0],y0+1.45-e*1.2,b[1])};A.lock=true;band.play('');
     await sec(1.1);A.talk.chat(A.me,'集合ー',1.8);await sec(2.6);front1=false;m.jump(P.x,P.z);A.se('clap');band.cheer();until(dt=>(u+=dt/3.4)>=1);await sec(.5);A.talk.chat({head3:()=>({x:at(5,0)[0],y:y0+2.6,z:at(5,0)[1],clone(){return this}}),name:'みんな',x:P.x,y:y0,z:P.z+5},'はーーーい！！！！',2.4);await sec(3.4);K.S.cam=null;A.lock=false;band.play('march');
@@ -97,6 +117,6 @@ export function real(K){const{A,P,view,talk,band,cast,W,until,sec,reach,goal,sub
     const s=beside('daito',2.4,.7);s.look=P;await DA('すいません！！　行方不明の人が出ました！！');await RY('だれ');await DA('自分です！！');await RY('いるじゃん','calm');
     beside('fresh',2,-.9).look=P;await say('fresh','「今日だけ」って言って、もう3年です','smile');await HI('わたし、まだ再提出','calm');
     beside('iin',2,.3).look=P;await say('iin','数えてきた');await AS('何人だった？');await say('iin','とこ祭が、8人','sad');await AS('勝った？');await say('iin','8人とも、実行委員','angry');await TS('手伝いに行く？','smile');await AS('行くか。全員で');await say('iin','全員で来たら、またこっちが0人になるでしょ','def');await RY('それ、もう、とこ祭じゃん','smile');
-    await fade(()=>{queue(344,1426.4);cast.get('toorib').look=cast.get('tooric').look=P});await U('ねえ、あれ、単位出るようになったらしいよ');await R('え','shock');await U('来年から');await R('じゃあ、行くのやめる','calm');await U('わかる','calm');
-    await done(8,'参加者　数えてない\n備考　とこ祭、8人')};
+    await fade(()=>{queue(344,1426.4,true);cast.get('toorib').look=cast.get('tooric').look=P});await U('ねえ、あれ、単位出るようになったらしいよ');await R('え','shock');await U('来年から');await R('じゃあ、行くのやめる','calm');await U('わかる','calm');
+    await done(9,'参加者　数えてない\n備考　とこ祭、8人')};
   return C}
