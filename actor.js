@@ -1,12 +1,12 @@
 // The people of the story: they walk, follow in the player's footsteps, turn to whoever speaks, blink, gesture and change expression.
 import * as T from 'three';
 import {castPerson,CAST} from './cast.js';
-const INFO={mio:['ミオ','#2f6f63',470],ken:['ケン','#a02334',250],natsu:['ナツ','#3d5a86',360],iwa:['イワさん','#28364f',190],shin:['新入生','#6a5a34',430],me:['きみ','#8a6a1c',390],hito:['課題の人','#8a5a78',440],toori:['通りがかりの人','#5b6f86',300],toorib:['うどんの人','#8a4f5f',420],tooric:['カレーの人','#6b7a4a',280],iin:['実行委員','#b0562c',430],sensei:['先生','#4a5a4a',270],fresh:['新入生','#6a5a34',430],ryoma:['りょうま','#7a3f8f',330],tsuka:['つかけん','#2f5f9e',350],daito:['だいと','#a8401c',260],kouki:['こうき','#d2541e',400]};
+const INFO={mio:['ミオ','#2f6f63',470],ken:['ケン','#a02334',250],natsu:['ナツ','#3d5a86',360],iwa:['イワさん','#28364f',190],shin:['新入生','#6a5a34',430],me:['きみ','#8a6a1c',390],hito:['課題の人','#8a5a78',440],toori:['通りがかりの人','#5b6f86',300],toorib:['うどんの人','#8a4f5f',420],tooric:['カレーの人','#6b7a4a',280],iin:['実行委員','#b0562c',430],yaki:['焼きそばの人','#b0432c',300],ko:['ふうせんの子','#c04a6a',560],haha:['お母さん','#7a5a8a',400],sensei:['先生','#4a5a4a',270],fresh:['新入生','#6a5a34',430],ryoma:['りょうま','#7a3f8f',330],tsuka:['つかけん','#2f5f9e',350],daito:['だいと','#a8401c',260],kouki:['こうき','#d2541e',400]};
 const FACE={def:{},smile:{smile:.9,brow:-.1},grin:{smile:1,brow:.3,blink:.25},sad:{smile:-.35,brow:-.8},serious:{smile:-.2,brow:.45},shock:{smile:-.1,brow:-1,mouth:.7},shy:{smile:.35,brow:-.5,look:[.6,.5]},calm:{smile:.35,brow:-.2,blink:.3},angry:{smile:-.6,brow:1}};
 const V=new T.Vector3,wrap=a=>((a+Math.PI*3)%(Math.PI*2))-Math.PI,ease=x=>x*x*(3-2*x);
 export function cast(scene,A){
   const all={},trail=[];
-  function make(id){const m=castPerson(id),[name,color,pitch]=INFO[id];if(m.net)m.net.visible=false;if(m.straw)m.straw.visible=!['hito','fresh','iin','sensei'].includes(id);scene.add(m.g);m.g.visible=false;
+  function make(id){const m=castPerson(id),[name,color,pitch]=INFO[id];if(m.net)m.net.visible=false;if(m.straw)m.straw.visible=!['hito','fresh','iin','sensei','yaki','ko','haha'].includes(id);scene.add(m.g);m.g.visible=false;
     const a={id,m,name,color,pitch,x:0,y:0,z:0,h:0,sp:0,ph:Math.random()*6,on:false,go:null,follow:0,face:{...FACE.def},want:{...FACE.def},speak:0,mouth:0,bl:2+Math.random()*3,ge:null,gt:0,look:null,sit:false,lie:false,
       head3(){V.set(0,0,0);(m.head||m.body).getWorldPosition(V);V.y+=.3;return V},
       put(x,z,h=0,y){a.x=x;a.z=z;a.h=h;a.y=y??A.floorAt(x,z,99);a.on=true;a.go=null;a.follow=0;a.sit=a.lie=a.crouch=false;a.up=0;a.sp=0;m.g.visible=true;a.fix=y!=null;return a},

@@ -1,5 +1,5 @@
 // Two places for the last chapters of 「ぼくらの話」: a lecture room where everyone wears a straw hat (hung above the real roof, invented, not a survey),
-// and the festival plaza with eight stalls and a crowd in the same outfit.
+// and the festival plaza: eight stalls, a stage and a crowd that comes in its own clothes and puts hats on as the day goes.
 import * as T from 'three';
 import {canvasTex,ground} from './world.js';
 import {solids,decks} from './campus.js';
@@ -29,13 +29,13 @@ export function classroom(A,scene){const ox=A.wx(412.5),oz=A.wz(600),oy=ground(A
   return{g,m,at:(x,z)=>[ox+x,oz+z],y:oy,sea,zz:v=>{to=v},tick(dt,cam){m.tick(dt,cam);lean+=(to-lean)*Math.min(1,dt*.9);zz.a[1].rotation.x=-1.3-lean*1.1;zz.g.rotation.x=lean*.06},
     remove(){scene.remove(g);decks.splice(decks.indexOf(deck),1);for(const s of S0)solids.splice(solids.indexOf(s),1);in_.traverse(o=>{if(o.isMesh)o.geometry.dispose()});for(const t of[fl,wl,ce,win])t.dispose()}}}
 export function plaza(A,scene){const g=new T.Group,S0=[],{wx,wz}=A,fy=(x,z)=>A.floorAt(x,z,99);scene.add(g);
-  const SP=[[452.5,996.5],[461.5,1001.5],[470.8,1005.4],[480.4,1007.6],[490,1009.2],[494,1029.4],[484.5,1032.6],[475,1036.4]],N=[['焼きそば','網焼き'],['虫かご弁当','からあげ'],['麦わら帽子','品切れ'],['カブトムシ','売らない'],['虫取り網','品切れ'],['ふつうの服','売れない'],['レモネード','セミつき'],['虫取り少年少女隊','本部']],C=[0xb3263c,0x3c86b8,0xd9719b,0xd9822b,0x4a3a6b,0x2f7a55,0xe0b22e,0x7a5a34];
+  const SP=[[452.5,996.5],[461.5,1001.5],[470.8,1005.4],[480.4,1007.6],[490,1009.2],[494,1029.4],[484.5,1032.6],[475,1036.4]],N=[['スポ科筋肉やきそば','目玉焼きのせ 大盛り'],['山の上のかき氷','10月でも、かき氷'],['虫とり名人の綿あめ','色がえらべる綿あめ'],['森のフランク堂','ジャンボフランク'],['おばけの忘れもの屋','お面、手描きです'],['投げて入れ部','輪投げ 3回'],['坂の途中レモネード','しぼりたて'],['虫取り少年少女隊','帽子 無料']],C=[0xb3263c,0x3c86b8,0xd9719b,0xd9822b,0x4a3a6b,0x2f7a55,0xe0b22e,0x7a5a34];
   const put=(o,x,z,h)=>{o.position.set(x,fy(x,z),z);o.rotation.y=h;g.add(o)},wall=(x,z,h,w,d,top)=>{const c=Math.cos(h),s=Math.sin(h),y=fy(x,z),p=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([a,b])=>[x+a/2*c+b/2*s,z-a/2*s+b/2*c]),o={p,y0:y-1,y1:y+top};o.b=[Math.min(...p.map(v=>v[0]))-.6,Math.min(...p.map(v=>v[1]))-.6,Math.max(...p.map(v=>v[0]))+.6,Math.max(...p.map(v=>v[1]))+.6];S0.push(o)};
   const L=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  SP.forEach(([X,Y],i)=>{const x=wx(X),z=wz(Y),h=Math.atan2(wx(i<5?X+2:X-3)-x,wz(i<5?1019:1016)-z);put(stall(i,{name:N[i][0],goods:N[i][1],color:C[i]}),x,z,h);wall(x,z,h,3.2,2,2.6);const kx=x-Math.sin(h)*.35,kz=z-Math.cos(h)*.35;L.push({x:kx,z:kz,y:fy(x,z),h,fix:1});
-    if(i!=5)for(let k=0;k<4;k++){const a=x+Math.sin(h)*(2+k*.85)+Math.cos(h)*(.2+k*.12),b=z+Math.cos(h)*(2+k*.85)-Math.sin(h)*(.2+k*.12);L.push({x:a,z:b,y:fy(a,b),h:h+Math.PI+(rnd()-.5)*.4})}});
+  SP.forEach(([X,Y],i)=>{const x=wx(X),z=wz(Y),h=Math.atan2(wx(i<5?X+2:X-3)-x,wz(i<5?1019:1016)-z);put(stall(i,{name:N[i][0],goods:N[i][1],color:C[i]}),x,z,h);wall(x,z,h,3.2,2,2.6);const kx=x-Math.sin(h)*.35,kz=z-Math.cos(h)*.35;if(i<7)L.push({x:kx,z:kz,y:fy(x,z),h,fix:1});
+    if(i<7)for(let k=0;k<4;k++){const a=x+Math.sin(h)*(2+k*.85)+Math.cos(h)*(.2+k*.12),b=z+Math.cos(h)*(2+k*.85)-Math.sin(h)*(.2+k*.12);L.push({x:a,z:b,y:fy(a,b),h:h+Math.PI+(rnd()-.5)*.4})}});
   const sx=wx(455.5),sz=wz(1047),st=stage({title:'とこ祭'});put(st,sx,sz,Math.PI);const sy=st.position.y,dk={f:(x,z)=>Math.abs(x-sx)<3.4&&Math.abs(z-sz)<2.1?sy+.7:null};
   const top=SP.map(([X,Y])=>new T.Vector3(wx(X),fy(wx(X),wz(Y))+3.3,wz(Y)));for(const[a,b]of[[4,5],[3,6],[2,7],[1,7],[0,7]])g.add(bunting(top[a],top[b],{n:26,night:true}));
-  solids.push(...S0);for(let X=436;X<506;X+=2.7)for(let Y=999;Y<1044;Y+=2.7){const x=wx(X+(rnd()-.5)*2),z=wz(Y+(rnd()-.5)*2),y=fy(x,z),ds=Math.hypot(x-sx,z-sz+5);if(ds>4.5&&rnd()<.42||A.hit(x,z,y)||Math.hypot(x-sx,z-sz)<3.4||L.some(p=>Math.hypot(p.x-x,p.z-z)<1))continue;L.push({x,z,y,h:ds<6?Math.atan2(sx-x,sz-z):rnd()*6.3})}
-  decks.push(dk);const m=throng(A,L);g.add(m.g);
+  solids.push(...S0);for(let X=436;X<506;X+=2.7)for(let Y=999;Y<1044;Y+=2.7){const x=wx(X+(rnd()-.5)*2),z=wz(Y+(rnd()-.5)*2),y=fy(x,z),ds=Math.hypot(x-sx,z-sz+5);if(ds>4.5&&rnd()<.42||A.hit(x,z,y)||Math.hypot(x-sx,z-sz)<3.4||L.some(p=>Math.hypot(p.x-x,p.z-z)<1))continue;L.push({x,z,y,h:ds<9?Math.atan2(sx-x,sz-z):rnd()*6.3})}
+  decks.push(dk);for(const p of L)p.hat=false;const m=throng(A,L,{mixed:true});g.add(m.g);
   return{g,m,stage:[sx,sz,sy+.7],tick:m.tick,remove(){scene.remove(g);for(const s of S0)solids.splice(solids.indexOf(s),1);decks.splice(decks.indexOf(dk),1);g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh)o.geometry.dispose()})}}}

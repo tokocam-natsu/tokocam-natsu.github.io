@@ -14,6 +14,8 @@ const SONG={
  march:{bpm:118,mel:J(seq(PRE),seq(KO('A4:1')),seq(KO('A4:.75 A4:.25'))),ch:[...cP,...cK,...cK],lead:'brass',kit:'march',comp:'umpa',vol:.75},
  walk:{bpm:98,mel:J(seq(KO('A4:1')),seq(KO('A4:.75 A4:.25')),seq(PRE)),ch:[...cK,...cK,...cP],lead:'reed',kit:'',comp:'pluck',vol:.6},
  dusk:{bpm:72,mel:J(seq(KO('A4:1')),seq(KO('-:1'))),ch:[...cK,...cK],lead:'harp',kit:'',comp:'pad',vol:.6},
+ // voices only, for the festival chapter (tools/uta.py): one voice, some more, then everybody
+ uta:{bpm:92,mel:seq(KO('A4:1')),ch:Array(17).fill('D'),lead:'reed',kit:'',comp:'',vol:.6},
  race:{bpm:150,mel:J(seq(KO('A4:1')),seq(PRE)),ch:[...cK,...cP],lead:'brass',kit:'march',comp:'umpa',vol:.62},
  // the crimson hour: the same first notes, turned to the minor and slowed until they limp
  oni:{bpm:84,mel:seq('D4:1 D4:1 D4:1 D4:1 | D4:1 C4:.5 Bb3:.5 A3:2 | -:4 | -:4 | D4:1 D4:1 D4:1 D4:1 | F4:1 D4:.5 C4:.5 D4:2 | -:4 | -:3 A3:1'),ch:['Dm','Dm','Gm','Dm','Dm','Gm','Dm','Dm'],lead:'pluckm',kit:'taiko',comp:'drone',vol:.7},
@@ -52,7 +54,7 @@ export function band(){let sp=1,ac,out,cur=null,on=true,buf,duck=1;
     attach(a){ac=a;out=ac.createGain();out.gain.value=0;out.connect(ac.destination)},
     // called inside every touch: that is the only moment a phone lets a page start its sound
     wake(){if(EL&&cur&&on&&EL.paused)roll()},state(){return!on?'off':!cur?'none':EL.paused?err||'paused':EL.currentTime<.05?'waiting':cut>3?'ok 中断'+cut:'ok'},
-    play(n){if(!n){this.stop();return}if(cur==n){lev();return}cur=n;tryd='';if(EL){EL.src=url(n);EL.playbackRate=EL.defaultPlaybackRate=sp;roll()}},speed(v){sp=v;if(EL)EL.playbackRate=EL.defaultPlaybackRate=v},stop(){cur=null;EL?.pause()},duck(v){v=v<.7?.5:1;if(duck!=v){duck=v;if(EL)EL.volume=v}},
+    warm(n){if(EL)fetch(url(n)).catch(()=>{})},at(n){return EL&&cur==n&&!EL.paused?EL.currentTime:0},play(n){if(!n){this.stop();return}if(cur==n){lev();return}cur=n;tryd='';if(EL){EL.src=url(n);EL.playbackRate=EL.defaultPlaybackRate=sp;roll()}},speed(v){sp=v;if(EL)EL.playbackRate=EL.defaultPlaybackRate=v},stop(){cur=null;EL?.pause()},duck(v){v=v<.7?.5:1;if(duck!=v){duck=v;if(EL)EL.volume=v}},
     // 0 off, 1..3: each loudness is its own file, because an iPhone does not let a page turn an <audio> element down
     level(v){if(v!=null&&v!=lv){const t=EL?.currentTime||0;lv=v;on=v>0;if(EL&&cur&&on){tryd='';EL.src=url(cur);EL.playbackRate=EL.defaultPlaybackRate=sp;EL.addEventListener('loadedmetadata',()=>{try{EL.currentTime=t}catch{}},{once:true});roll()}else lev()}return lv},get on(){return on},get now(){return cur},
     // three-three-seven hand claps, the cheering squad's congratulations
