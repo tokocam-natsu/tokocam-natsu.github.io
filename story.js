@@ -134,10 +134,10 @@ export function story(A){const{P,view,talk,band,cast,scene,toast,blip,store}=A,W
   S.pick=async L=>{A.focus(null);return talk.ask(A.me,'……',L,{})};
   // walk up to somebody: the place is marked, and they call out now and then
   S.find=async(text,call,a)=>{let c=0;const x=A.wx(0),z=A.wz(0),px=(a.x-x)/(A.wx(1)-x),py=(a.z-z)/(A.wz(1)-z),p=reach(text,px,py,3);const my=run;talk.chat(a,call,2.6);await p;if(my==run){a.look=P;P.sp=0}};
-  C.push(...real({A,S,P,view,talk,band,cast,W,until,sec,reach,goal,sub,item,say,ask,book,bring,walk,follow,stand,beside,card,fade,catchN}));
+  C.push(...real({A,S,scene,P,view,talk,band,cast,W,until,sec,reach,goal,sub,item,say,ask,book,bring,walk,follow,stand,beside,card,fade,catchN}));
   // ---- running a chapter
   S.play=async i=>{S.stop();const my=++run;S.on=true;S.chapter=i;cur=i;bikeOK=i!=1;if(i<7)store.set('cur',i);await C[i]();if(my!=run)return;if(i==6+CHR.length)S.lunch?.();else if(i!=6)S.next?.(i+1)};
-  S.stop=()=>{run++;A.as='';S.kept=null;if(S.box?.())S.box().visible=false;$('card').classList.remove('on');document.body.classList.remove('crd');wait=[];S.on=false;S.onGot=S.each=null;S.meter=null;S.alarm=0;S.dots.length=0;for(const o of[...items])drop(o);if(S.extra){scene.remove(S.extra);S.extra=null}mark.visible=false;S.goal=null;say2('');talk.stop();cast.clear();for(const k in cast.all)cast.all[k].name=cast.INFO[k][0];A.unpin();A.lock=false;A.focus(null);$('card').classList.remove('on');$('fade').classList.remove('on')};
+  S.stop=()=>{run++;A.as='';S.cam=null;if(S.quiet){S.quiet=false;A.alone(false)}S.kept=null;if(S.box?.())S.box().visible=false;$('card').classList.remove('on');document.body.classList.remove('crd');wait=[];S.on=false;S.onGot=S.each=null;S.meter=null;S.alarm=0;S.dots.length=0;for(const o of[...items])drop(o);if(S.extra){scene.remove(S.extra);S.extra=null}mark.visible=false;S.goal=null;say2('');talk.stop();cast.clear();for(const k in cast.all)cast.all[k].name=cast.INFO[k][0];A.unpin();A.lock=false;A.focus(null);$('card').classList.remove('on');$('fade').classList.remove('on')};
   const ear=$('ear'),ec=ear.getContext('2d');
   S.tick=dt=>{const l=wait;wait=[];for(const w of l){if(w.f(dt))w.r();else wait.push(w)}
     const t=A.time();if(mark.visible){const d=Math.hypot(P.x-mark.position.x,P.z-mark.position.z);bm.opacity=Math.min(.85,Math.max(0,(d-2)/14))*(.8+.2*Math.sin(t*3));ring.scale.setScalar(1+.08*Math.sin(t*4))}
