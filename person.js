@@ -534,7 +534,7 @@ export function person(opt={}){
   const h=attach(cranium,surface);h.castShadow=true;
   const gaze=eyes(),eye=attach(parts.eye,gaze),lid=attach(parts.lid,ink),
     brow=attach(parts.brow,ink),mouth=attach(parts.mouth,ink);
-  if(o.hat==='straw')head.add(strawHat(false));
+  let straw=null;if(o.hat==='straw')head.add(straw=strawHat(false));
   if(o.backHat){
     const m=strawHat(true);
     m.rotation.x=-Math.PI/2;m.position.set(0,1.17,-.067);body.add(m)
@@ -559,4 +559,4 @@ export function person(opt={}){
   const bp=[];for(let k=0;k<=14;k++){const t=k/14;bp.push(new T.Vector2(.169*Math.pow(1-t**2.4,.55)+.001,-t*.44))}const bg=new T.LatheGeometry(bp,40),BP=bg.attributes.position;for(let k=0;k<BP.count;k++){const t=-BP.getY(k)/.44,a=Math.atan2(BP.getZ(k),BP.getX(k)),f=1+.06*t*Math.sin(a*5+t*6);BP.setXYZ(k,BP.getX(k)*f,BP.getY(k),BP.getZ(k)*f+.0)}// sags under its own weight
   bg.rotateX(Math.PI/2);{const Q=bg.attributes.position;for(let k=0;k<Q.count;k++){const d=Math.max(0,-Q.getZ(k));Q.setY(k,Q.getY(k)-d*d*1.1)}}bg.computeVertexNormals();
   bag=add(bg,new T.MeshStandardMaterial({map:nt,color:0xf2f5ef,transparent:true,side:T.DoubleSide,roughness:1,depthWrite:false}),0,1.34,0);bag.castShadow=false;
-  }return{face,kind:o.kind,g:root,body,head,la:[la0,la1],ra:[ra0,ra1],ll:[ll0,ll1],rl:[rl0,rl1],lf,rf,net,bag}}
+  }return{face,kind:o.kind,g:root,body,head,la:[la0,la1],ra:[ra0,ra1],ll:[ll0,ll1],rl:[rl0,rl1],lf,rf,net,bag,straw}}

@@ -1,5 +1,7 @@
 // 「次のバスで」: seven short chapters and an epilogue. Each chapter is an async function; every wait is released by tick(), so leaving a chapter simply drops the waits.
 import * as T from 'three';
+import {real,CHR} from './real.js';
+export {CHR};
 export const CH=[['遠っ','朝','はじめての所キャン、はじめての虫とり'],['ペガサスは飛ぶ','昼','オニヤンマをめぐって、ケンと勝負'],['鳴いているのは、どこ','昼','耳をすませて、声のぬしを探す'],['バナナと黒糖','夕','森のぬしを呼ぶ、甘いわな'],['所沢の夜は早い','夜','ぬしとの対決、そして最終バス'],['空きコマ100分','昼','古い手帳のなぞをとく'],['次のバスで','夕','さいごの1ページ']];
 const NOTE=n=>({name:'',screen:1});
 export function story(A){const{P,view,talk,band,cast,scene,toast,blip,store}=A,W=(X,Y)=>[A.wx(X),A.wz(Y)],$=i=>document.getElementById(i);
@@ -128,9 +130,14 @@ export function story(A){const{P,view,talk,band,cast,scene,toast,blip,store}=A,W
     await fade(()=>{for(const q of chars)cast.all[q]?.hide();A.setT('morn');stand(790,917,-.86);bring('shin',797,911,Math.PI)});await card('つぎの春','');const s=cast.get('shin');s.look=null;s.h=Math.atan2(-1,.6);await say('shin','……*遠っ*。',{face:'shock',emo:'…'});await say('shin','え、ここ……本当に、早稲田？','sad');goal('声をかける');s.look=P;const g=await ask('shin','あ、あの……！　その、でっかい網、なんですか？',['「しーっ。いま、いいところ」','「虫とりサークル、部員3人」','「個性です」'],{face:'shock'});goal('');await say('shin',['え、え、（小声）……何が、いるんですか？','3人！？ ……あ、でも、ちょっと、おもしろそう。','…………好きです、そういうの。'][g],{face:'smile'});await say('me','遠いところを、*ようこそ*。');band.cheer();
     await card('おわり','「次のバスで」');await A.credits();toast('森の奥に、ほんもののぬしがいる','夜の森を、自由に歩いてみよう',5200);S.leave()};
 
+  // chapters 8 to 12: the club's own story
+  S.pick=async L=>{A.focus(null);return talk.ask(A.me,'……',L,{})};
+  // walk up to somebody: the place is marked, and they call out now and then
+  S.find=async(text,call,a)=>{let c=0;const x=A.wx(0),z=A.wz(0),px=(a.x-x)/(A.wx(1)-x),py=(a.z-z)/(A.wz(1)-z),p=reach(text,px,py,3);const my=run;talk.chat(a,call,2.6);await p;if(my==run){a.look=P;P.sp=0}};
+  C.push(...real({A,S,P,view,talk,band,cast,W,until,sec,reach,goal,sub,item,say,ask,book,bring,walk,follow,stand,beside,card,fade,catchN}));
   // ---- running a chapter
-  S.play=async i=>{S.stop();const my=++run;S.on=true;S.chapter=i;cur=i;bikeOK=i!=1;store.set('cur',i);await C[i]();if(my!=run)return;if(i<6)S.next?.(i+1)};
-  S.stop=()=>{run++;$('card').classList.remove('on');document.body.classList.remove('crd');wait=[];S.on=false;S.onGot=S.each=null;S.meter=null;S.alarm=0;S.dots.length=0;for(const o of[...items])drop(o);if(S.extra){scene.remove(S.extra);S.extra=null}mark.visible=false;S.goal=null;say2('');talk.stop();cast.clear();for(const k in cast.all)cast.all[k].name=cast.INFO[k][0];A.unpin();A.lock=false;A.focus(null);$('card').classList.remove('on');$('fade').classList.remove('on')};
+  S.play=async i=>{S.stop();const my=++run;S.on=true;S.chapter=i;cur=i;bikeOK=i!=1;if(i<7)store.set('cur',i);await C[i]();if(my!=run)return;if(i==11)S.lunch?.();else if(i!=6)S.next?.(i+1)};
+  S.stop=()=>{run++;A.as='';S.kept=null;if(S.box?.())S.box().visible=false;$('card').classList.remove('on');document.body.classList.remove('crd');wait=[];S.on=false;S.onGot=S.each=null;S.meter=null;S.alarm=0;S.dots.length=0;for(const o of[...items])drop(o);if(S.extra){scene.remove(S.extra);S.extra=null}mark.visible=false;S.goal=null;say2('');talk.stop();cast.clear();for(const k in cast.all)cast.all[k].name=cast.INFO[k][0];A.unpin();A.lock=false;A.focus(null);$('card').classList.remove('on');$('fade').classList.remove('on')};
   const ear=$('ear'),ec=ear.getContext('2d');
   S.tick=dt=>{const l=wait;wait=[];for(const w of l){if(w.f(dt))w.r();else wait.push(w)}
     const t=A.time();if(mark.visible){const d=Math.hypot(P.x-mark.position.x,P.z-mark.position.z);bm.opacity=Math.min(.85,Math.max(0,(d-2)/14))*(.8+.2*Math.sin(t*3));ring.scale.setScalar(1+.08*Math.sin(t*4))}

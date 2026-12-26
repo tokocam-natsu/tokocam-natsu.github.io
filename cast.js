@@ -20,7 +20,22 @@ export const CAST={
   shin:{name:'新入生',age:19,role:'Incoming first year',height:1.69,build:.96,
     skin:'#f4bd9b',hair:'sweep',hairColor:'#523531',eyeSize:1.06,eyeTilt:.3,mouthWidth:16,
     top:'jacket',topColor:'#dbd9c4',bottom:'straight',bottomColor:'#495572',bag:'held',
-    expression:{brow:-.82,smile:-.51,look:[.22,-.38]}}
+    expression:{brow:-.82,smile:-.51,look:[.22,-.38]}},
+  // the club (first names as the club asked for); looks are invented, they are nobody's likeness
+  hito:{name:'通りがかりの人',age:19,height:1.6,build:.93,jaw:.94,skin:'#f6caaa',hair:'bob',hairColor:'#3a2924',hat:'straw',net:true,eyeTilt:1,
+    top:'shirt',topColor:'#c9dcb4',bottom:'ankle',bottomColor:'#f1e8d2',expression:{smile:.3,brow:-.3}},
+  toori:{name:'通りがかりの人',age:20,height:1.73,build:1,skin:'#e9ad87',hair:'sweep',hairColor:'#3a2924',hat:false,
+    top:'open',topColor:'#8a9a86',bottom:'straight',bottomColor:'#3d4350',bag:'pack',expression:{smile:.5,brow:-.1}},
+  fresh:{name:'新入生',age:18,height:1.66,build:.95,skin:'#f4bd9b',hair:'sweep',hairColor:'#523531',hat:'straw',net:true,eyeSize:1.06,mouthWidth:16,
+    top:'jacket',topColor:'#dbd9c4',bottom:'straight',bottomColor:'#495572',expression:{brow:-.6,smile:-.2}},
+  ryoma:{name:'りょうま',age:20,height:1.74,build:.98,skin:'#efbc98',hair:'sweep',hairColor:'#231e27',hat:'straw',net:true,eyeTilt:.4,
+    top:'shirt',topColor:'#e9e6f2',bottom:'straight',bottomColor:'#303855',bag:'pack',expression:{smile:.3,brow:.1}},
+  tsuka:{name:'つかけん',age:20,height:1.71,build:.95,skin:'#f2bc97',hair:'sweep',hairColor:'#332635',hat:'straw',net:true,glasses:true,eyeTilt:-.4,
+    top:'open',topColor:'#5f86b8',bottom:'straight',bottomColor:'#3a3b46',expression:{smile:.2,brow:.15}},
+  daito:{name:'だいと',age:20,height:1.77,build:1.08,skin:'#cf9069',hair:'crop',hairColor:'#231e27',hat:'straw',net:true,jaw:1.08,width:1.03,
+    top:'shirt',topColor:'#e0793a',bottom:'shorts',bottomColor:'#2a2a34',expression:{smile:.9,brow:.25}},
+  kouki:{name:'こうき',age:19,height:1.69,build:1.02,skin:'#e9ad87',hair:'crop',hairColor:'#51332b',hat:'straw',net:true,eyeSize:1.06,
+    top:'shirt',topColor:'#f0cf4a',bottom:'shorts',bottomColor:'#475462',bag:'pack',expression:{smile:1,brow:.3}}
 };
 
 export function castPerson(id){
