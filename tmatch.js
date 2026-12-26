@@ -22,7 +22,7 @@ export const TW={wind:{n:'強風',d:'球が、横にながされる'},fast:{n:'�
 // two cards that belong together make a set with a name, and do a little more than the two alone
 export const SET={orochi:['dup','magaru','ヤマタノ打法','分身に、もっとだまされる'],tengoku:['stop','sky','天国と地獄','ドロップとロブで、相手がおくれる'],zenshin:['tobi','nori','全身全霊','飛びつきで、のりが満タン'],noriso:['nori','again','のりすぎ','のりが、ほとんどへらない'],kabe:['deka','net','前のめりの壁','前にいると、もっと届く'],uchiage:['hana','sky','打ち上げ大会','ロブのあと、打ちごろの球が来る'],mu:['yukkuri','just2','無の境地','もっとゆっくり。のりも、2倍たまる'],oni:['ashi','omoi','部活の鬼','相手が、どんどんつかれる'],mada:['mamori','gyaku','まだ負けてない','おまもりが、もう1回きく'],asa:['serve','heat','朝から沸騰','1球目から、ラリーが熱い'],yuka:['suberu','stop','ゆかツルツル','ドロップでも、すべって転ぶ']};
 export const setsOf=m=>Object.keys(SET).filter(k=>m[SET[k][0]]&&m[SET[k][1]]);
-export function campFoe(i,lv){const F={...FOE[i]},u=Math.min(lv,24),q=Math.max(0,u-2);F.sp=Math.min(9.5,Math.max(F.sp,3.4+.28*u)*(1+.028*u));F.react=F.react/(1+.13*u);F.err=F.err/(1+.5*u);F.pow=Math.min(1.25,F.pow+.045*u);F.aim=Math.min(.99,F.aim+.03*u);F.reach+=.055*u;F.calm=1/(1+.09*q);F.fast=1-Math.min(.46,.026*q);F.firm=1/(1+.13*q);F.sup=Math.min(1.6,F.sup*(1+.06*u));return F}
+export function campFoe(i,lv){const F={...FOE[i]},u=Math.min(lv,24),q=Math.max(0,u-2);F.sp=Math.min(9.5,Math.max(F.sp,3.4+.28*u)*(1+.028*u));F.react=F.react/(1+.13*u);F.err=F.err/(1+.5*u);F.pow=Math.min(1.3,F.pow+.10+.05*u);F.aim=Math.min(.99,F.aim+.10+.03*u);if(F.wall)F.wall=.45;F.reach+=.055*u;F.calm=1/(1+.09*q);F.fast=1-Math.min(.5,.02+.03*u);F.firm=1/(1+.17*q);F.sup=Math.min(1.6,F.sup*(1+.06*u));return F}
 // five people, five puzzles
 export const FOE=[
   {id:'sora',n:'ソラ',t:'今日で、テニス2回目',fig:11,col:0x8a6ad0,hint:'走らせよう。*左右にふる*と、追いつけない。',sp:3.5,react:0.36,reach:1.4,pow:0.3,err:0.095,aim:0.42,lob:.06,drop:0,vol:0,just:0,sup:.45,tire:.9,home:-11.2,to:2,assist:0.6,win:'「わたしより、球ひろいがうまい」',lose:'「やった！ 今日、*バイト休んでよかった*！」'},
@@ -41,7 +41,7 @@ export function throwBall(p,x1,z1,T,kind='d',cv=0){const b={x0:p.x,z0:p.z,h0:Mat
 export class Match{
   constructor({foe=0,racket='rental',mode='match',rnd=Math.random,easy=0,tech='base',mods=null,race=0,lv=0,tw=null}={}){Object.assign(this,{o:FOE[foe],k:RACKET[racket],mode,rnd,easy,tech,M:mods||{},race,tw,wind:0,used:0});this.Z={};for(const z of setsOf(this.M))this.Z[z]=1;if(race){this.o=campFoe(foe,lv);const M=this.M,k=this.k={...this.k};if(M.deka)k.reach*=1+.32*M.deka;if(M.just2)k.just*=1+.8*M.just2;if(tw=='big')this.o.reach+=.35;if(tw=='wind')this.wind=rnd()<.5?-1:1;if(tw=='heavy')this.o.tire*=1.5}this.me={x:1,z:12.3,st:1,sp:0,hold:0,type:null,rec:0};this.op={x:-1,z:-12.3,st:1,sp:0,rec:0};this.pt=[0,0];this.gm=[0,0];this.pow=race?[Math.min(100,(this.M.nori||0)*50),0]:[0,0];if(tw=='full')this.pow=[100,100];this.srv=0;this.ev=[];this.rally=0;this.hist=[];this.stat={just:0,smash:0,ace:0,max:0,win:0,sup:0,run:0};this.time=mode=='mato'?60:0;this.score=0;this.combo=0;this.best=0;this.acc=0;this.slow=1;this.n=0;this.state='wait';this.wt=1.4;if(mode=='mato')this.marks()}
   emit(t,o={}){this.ev.push({t,...o})}
-  get heat(){return this.race?1-Math.min(.46,this.rally*.015*(this.tw=='fast'?1.7:1))-(this.tw=='fast'?.06:0):1-Math.min(.2,this.rally*.009)}
+  get heat(){return this.race?1-Math.min(.5,this.rally*.022*(this.tw=='fast'?1.7:1))-(this.tw=='fast'?.06:0):1-Math.min(.2,this.rally*.009)}
   get last1(){return this.race>0&&this.pt[1]>=this.race-1}
   get deuce(){return(this.pt[0]+this.pt[1])%2==0?1:-1}
   // ---- time runs in small equal steps whatever the frame rate
@@ -108,7 +108,7 @@ export class Match{
     if(this.by==0&&this.goal&&this.now>=this.goal.t&&!p.leave&&!this.done){this.done=1;const g=this.goal,q=ballAt(this.b,this.now),dist=hyp(q.x-p.x,(q.z-p.z)*.85);p.side=Math.sign(q.x-p.x)||1;if(dist<=F.reach*(this.fool||1)){this.reply(q,dist/F.reach,g.air)}else this.emit('miss1',{dist})}}
   reply(q,gp,air){const F=this.o,p=this.op,I=this.info,m=this.me,hv=(I.pow||0)*(1-(F.wall||0));this.done=0;let ql=clamp(1.12-Math.max(0,gp-.45)*1.15-hv*.42-(I.sup?I.tech=='iwa'?1.3:.55:0)-(I.front?.12:0)-(I.just?.12:0)-(1-p.st)*.38+F.pow*.1,0,1);const R=this.rnd;p.rec=.2;if(I.tech=='iwa'){p.z=Math.max(-15.5,p.z-2.2);p.st=Math.max(0,p.st-.45);this.emit('blow')}
     this.pow[1]=clamp(this.pow[1]+(F.sup?(7+ql*6)*F.sup:0),0,100);
-    const soft=I.dive?1.15:clamp((.55-(I.pow||0))*2,0,.9)*(I.kind2=='d'?1:0);if(this.Z.uchiage&&I.sky)ql=Math.min(ql,.3);const e=F.err*(1+(1-p.st)*1.5)+this.rally*.0052*(F.calm||1)+(1-ql)*(1-ql)*.40*(F.calm||1)+(this.easy?.05:0);let tx,tz,T,k='d',sup=0,pow=clamp(F.pow*ql+soft*(F.pow*.7+.12),0,1);
+    const soft=I.dive?1.15:clamp((.55-(I.pow||0))*2,0,.9)*(I.kind2=='d'?1:0);if(this.Z.uchiage&&I.sky)ql=Math.min(ql,.3);const e=F.err*(1+(1-p.st)*1.5)+this.rally*.0052*(F.calm||1)+(this.race?Math.max(0,this.rally-7)*.014*(F.calm||1):0)+(1-ql)*(1-ql)*.40*(F.calm||1)+(this.easy?.05:0);let tx,tz,T,k='d',sup=0,pow=clamp(F.pow*ql+soft*(F.pow*.7+.12),0,1);
     if(R()<e){if(R()<.45){this.b=throwBall(q,(R()-.5)*4,8,1.1);this.b.netat=1;this.fail(q);return}const wide=R()<.5;tx=wide?(R()<.5?-1:1)*(W+.3+R()*.7):(R()-.5)*5;tz=wide?9:L+.35+R()*1.1;T=1.15;this.shoot(1,throwBall(q,tx,tz,T),{pow:.2});return}
     const open=m.x>0?-1:1;let s=R()<.5+F.aim*.42+soft*.1?open:-open;const wd=mix(1.0,3.6,clamp(F.aim*(.55+.45*ql)+soft*(F.aim*.5+.08),0,1))*(.75+.25*R());tx=s*wd*(R()<F.aim*.8+.2?1:.35);tz=mix(7.4,10.4,.3*R()+.7*ql);
     if(ql<.42){k='w';T=mix(1.95,1.5,ql/.42);tz=mix(4.4,7.6,R());tx*=.6;pow=0;this.net=0}
@@ -119,7 +119,7 @@ export class Match{
     else{T=mix(1.42,.86,clamp(pow*(R()<F.just?1.35:1),0,1))*this.heat*(.45+.55*hyp(tx-q.x,tz-q.z)/22);if(air)T*=.92}
     if(ql>.55&&!sup&&!air&&F.vol&&(k=='d'||k=='l')&&R()<F.vol*(q.z>-9.5?1:.6))this.net=1;else if(k=='l'&&!air)this.net=0;
     const t=sup&&!this.online?F.id:'',B=throwBall(q,tx,tz,T,k,!sup?0:t=='ren'?s*-3.1:t=='sen'||t=='momo'||t=='sora'?0:s*-1.3);if(t=='sora')B.wb=1.0;if(t=='sen')B.wp=.72;if(t=='momo'){B.vb=8;B.T2=B.T+2*B.vb/G}
-    if(F.fast&&!sup&&k!='w'){const m_=k=='l'?.5:1,T2=B.T*(1-(1-F.fast)*m_),B2=throwBall(q,tx,tz,T2,k,0);this.shoot(1,B2,{pow,sup,smash:k=='m',weak:false,tech:t});return}
+    if(F.fast&&!sup&&k!='w'){const m_=k=='l'?.5:1,T2=B.T*(1-(1-F.fast)*m_)*(k=='l'?1:1-Math.min(.24,Math.max(0,this.rally-6)*.022)),B2=throwBall(q,tx,tz,T2,k,0);this.shoot(1,B2,{pow,sup,smash:k=='m',weak:false,tech:t});return}
     this.shoot(1,B,{pow,sup,tech:t,smash:k=='m',weak:k=='w'})}
   fail(q){this.now=0;this.by=1;this.state='play';this.info={};this.ti=null;this.spot=null;this.star=null;this.emit('hit',{by:1,kind:'n'})}
   judge(){const b=this.b,q=ballAt(b,this.now);if(b.netat&&q.z>-.12){this.point(0,'ネット');return}
