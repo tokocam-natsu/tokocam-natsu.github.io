@@ -9,7 +9,7 @@ import {stall,stage,bunting,gate,pumpkin,tatekan,desk,flyer,flyerCanvas,costume,
 import {tmFlyer,logoBoard,shirt} from './tennis.js';
 const $=i=>document.getElementById(i),el=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p?.append(e);return e};
 // name | headline | small print. The order is stored in the collection: only append.
-export const CLUB=`虫取り少年少女隊|退屈な日常に、微笑みを。|昼休み、大隈像前。虫にさわれなくてもOK
+export const CLUB=`虫取り少年少女隊|退屈な日常に、微笑みを。|12:20、大隈像前。虫にさわれなくてもOK
 所沢バス待ち学会|待ち時間も、青春だ。|集合場所は、列の最後尾です
 空きコマ遠征団|次の授業まで、大冒険。|帰りの時間は各自計算
 人科しぐさ研究団|なぜ皆、そこで頷くのか。|説明会では頷いてください

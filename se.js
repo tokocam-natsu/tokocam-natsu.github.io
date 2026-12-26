@@ -23,6 +23,7 @@ const S={
   ready(){bell(2093,.07,0,.18)},rally(n){const f=PEN[Math.min(10,Math.max(0,n-2>>0))];mar(f,.10+.006*Math.min(10,n))},
   win1(){for(const[i,f]of[659.26,783.99,1046.5].entries())mar(f,.2,i*.075);don(.7)},lose1(){tone(392,370,.16,.13,{w:'triangle'});tone(311,262,.34,.13,{t:.15,w:'triangle',g:.3})},game(){don(1);don(1,.16);don(1.2,.32);for(const f of[523.25,659.26,783.99])brass(f,.5,.045,.32)},
   snap(){wind(1300,4200,.05,.4);ka(.7);tone(260,120,.08,.25)},got(n=0){for(let i=0;i<3;i++)mar(PEN[Math.min(10,n+i*2)],.17,.04+i*.06)},fresh(){for(const[t,f,d]of[[0,523.25,.11],[.13,523.25,.09],[.24,523.25,.09],[.35,783.99,.55],[.35,659.26,.55],[.35,1046.5,.55]])brass(f,d,.055,t);don(1,.35);for(let i=0;i<5;i++)bell(1568+i*262,.04,.42+i*.05,.3)},lost(){tone(523,392,.14,.12,{w:'triangle'});wind(1500,600,.14,.1)},
+  chime(){for(const[i,f]of[659.26,523.25,587.33,392].entries())bell(f,.13,i*.46,.9)},drink(){for(let i=0;i<4;i++){tone(210+i*12,420,.09,.22,{t:.1+i*.3});wind(1500,2600,.22,.05,{t:i*.3})}},
   coin(){bell(1318.5,.07,0,.12);bell(1760,.08,.05,.24)}};
 // ---- iPhone and iPad: the audio context can be kept silent by the system while an ordinary <audio> element sounds.
 // So there each effect is drawn once into a small wave file and played by one of a few <audio> elements, the same way as the music.
