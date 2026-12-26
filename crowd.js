@@ -21,10 +21,10 @@ const looks=[
   ['#f2f1e7','#447281','pants','pony','pack','cap'],
   ['#77596c','#dad4bf','pants','sweep','tote']
 ];
-export function figure(i){
+export function figure(i,hc){
   const [shirt,pants,cut,hair,bag,hat]=looks[i%looks.length];
   const skin=['#efbc98','#f6caaa','#cf9069','#e9ad87'][i%4],
-    hairColor=['#231e27','#3a2924','#51332b','#332635','#644039'][i%5];
+    hairColor=hc||['#231e27','#3a2924','#51332b','#332635','#644039'][i%5];
   const slim=['long','bob','pony'].includes(hair),w=slim?.92:1;
   const skirt=cut==='skirt',short=cut==='shorts',g=new T.Group();
   // bake() concatenates these streams directly. Each instance owns its buffers.

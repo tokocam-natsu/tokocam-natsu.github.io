@@ -1,58 +1,84 @@
-// 「ぼくらの話」: how the club grew, in five short chapters, told from the captain's side. The outline is the club's own account (December 2026):
-// alone at first, people laughing and asking, the first who joined, the officers, one of them abroad and out of reach, one who wants to change faculties, and what they aim for.
-// The lines themselves are written for the game, and the first companion is left without a name.
+// 「ぼくらの話」: the club's own story in eight short comic chapters. The people and the outline are the club's (December 2026); the scenes are made up with their leave.
+// Two people in the dining-hall queue (udon and curry) watch every day and take the club for one course or another. In the last chapter they come over.
 import {cage} from './lunch.js';
-export const CHR=[['ひとり','昼','網を1本買って、大隈像の前に立った日'],['何してるんですか？','昼','聞いてくれた人が、最初の仲間になる'],['そろった','昼','副隊長、軍師、特攻隊長、そしてやる気'],['空いた席','夕','ひとりは海外へ。ひとりは、本キャンをめざす'],['まちがいない','昼','サークルで迷ったら、ここ']];
+export const CHR=[['集合','昼','だれも来ない'],['大隈さん','昼','漫才の相方が、まったく動じない'],['インタビュー調査法','昼','課題で話を聞きに来た人'],['そろった','昼','副隊長と軍師と特攻隊長と、あと1人'],['ラケットは','朝','t;Mの練習に、網を持ってきた'],['売らない','夕','とこ祭の看板を運ぶ'],['送別会','夕','まだ受けてない'],['春','昼','いるじゃん']];
 export function real(K){const{A,P,view,talk,band,cast,W,until,sec,reach,goal,sub,item,say,ask,book,bring,walk,follow,stand,beside,card,fade,catchN}=K,C=[];
   const gear=(id,on)=>{const m=cast.get(id).m;if(m.net)m.net.visible=on;if(m.straw)m.straw.visible=on},kit=(...L)=>L.forEach(id=>gear(id,true));
   const PIN=(k,x,y,r)=>A.pin(k,...W(x,y),r),front=()=>{for(const q of[['min',313,1420,5],['abura',326,1421,5],['mon',330,1424,3],['shio',318,1426,3],['suji',324,1427,4]])PIN(...q)};
-  const any=()=>true,done=async(i,line)=>{K.S.onGot=K.S.each=null;goal('');await book(line);const c=A.store.get('cr',0);if(c<i+1)A.store.set('cr',i+1);band.cheer();await card(`ぼくらの話 ${i+1}`,'おわり')};
+  const any=()=>true,done=async(i,line)=>{K.S.onGot=K.S.each=null;goal('');if(line)await book('活動記録\n'+line);const c=A.store.get('cr',0);if(c<i+1)A.store.set('cr',i+1);band.cheer();await card(`ぼくらの話 ${i+1}`,'おわり')};
   // three butterflies let go: up and away
   const free=()=>{A.unpin();box.empty();for(let i=0;i<3;i++){const b=A.pin(['mon','shio','ageha'][i],P.x,P.z,0),x=P.x,z=P.z;b.up=99;b.path=q=>[x+Math.sin(q*1.3+i*2)*(.4+q*.35),z+Math.cos(q*1.1+i*2)*(.4+q*.3)+q*.3,1.2+q*(.9+i*.15)]}A.se('fresh')};
   let box=null;K.S.box=()=>box;const start=(X,Y,h)=>{A.as='あさと';if(!box){box=cage();box.scale.setScalar(.92);box.position.set(-.235,.93,.04);box.rotation.y=Math.PI/2;A.man().body.add(box)}box.empty();box.visible=true;K.S.kept=e=>box.put(e.k,e.mm);stand(X,Y,h)};
-  // ================= 1: alone
-  C[0]=async()=>{A.setT('noon');start(341,1424,0);band.play('walk');await card('ぼくらの話 1','ひとり');
-    await book('この話は、*虫取り少年少女隊*の\nほんとうの歩みをもとにした物語。\nセリフは、想像です。'.replace(/\*/g,''));await book('きみは、*あさと*。\n6月28日に、網を1本買った。'.replace(/\*/g,''));
-    await say('me','……よし。*12時20分*。');await say('me','虫取り少年少女隊、*集合ーー！！*',{kind:'shout'});await sec(1.4);await say('me','…………。');await say('me','うん。*全員そろった*な。ひとりだけど。');
-    await say('me','昼休みは、みんな*食堂*に来る。だから、*食堂の前*で虫を取る。……それだけ。');await reach('食堂の前へ行く',326,1424,4);front();
-    const a=bring('hito',345,1427),b=bring('toori',347,1428);b.look=P;gear('hito',false);a.look=P;let c=0;K.S.each=n=>{if(n==1&&!c++)talk.chat(a,'え、虫取り……？　大学で？',2.6)};await catchN(any,2,'虫を2匹とる');
-    await say('hito','……ねえ、見て。あの人、*本気で虫取りしてる*。',{kind:'whis',face:'shock'});await say('toori','ふふっ。……なんか、*元気でた*。',{face:'smile'});walk('hito',[[320,1425.5],[300,1425]],1.5);walk('toori',[[321,1426.5],[301,1426]],1.5);
-    const r=await K.S.pick(['……笑われた。','……笑わせた！','……午後の授業、がんばって。']);await say('me',['笑われた。……でも、*笑ってた*。それって、いいことじゃないか？','そう。いま、*ふたり笑わせた*。……やった。','退屈な日に、*ちょっと笑える*ものがある。……それで、いいんだ。'][r]);
-    await reach('大隈像の前へもどる',341,1424,3.5);await say('me','*13時10分*。今日の成果、虫2匹。……よし、*またなー！*');free();await sec(3.2);await say('me','それじゃ、*解散*！');await say('me','明日も、*12時20分*。');
-    await done(0,'一日目。\n虫、2匹。笑った人、ふたり。\n仲間、まだ0人。')};
-  // ================= 2: somebody asks
-  C[1]=async()=>{A.setT('noon');start(405,503,2.2);band.play('walk');gear('hito',false);await card('ぼくらの話 2','何してるんですか？');
-    await say('me','次の日も、その次の日も、*12時20分*。……今日は、101号館の*裏*。');await say('me','1階の大きい窓。みんな、ごはん中。……*見られてる*な。よーし。');for(const q of[['abura',350,512,9],['min',375,508,10],['kana',395,512,9],['kama',402,508,6]])PIN(...q);
-    await catchN(any,2,'101号館の裏で、2匹とる');const h=bring('hito',P.x>A.wx(380)?372:392,506);h.look=P;A.talk.mark(h,'！');await K.S.find('声のするほうへ行く','あの……！',h);
-    await say('hito','あの……*何してるんですか？*',{face:'def'});const c=await ask('hito','ずっと、窓から見えてて。……気になって、*ごはんの味しなくて*。',['虫取りです！','みんなを、笑顔にしてます','いっしょに、どうですか？'],{face:'shy'});await say('hito',['見ればわかります。……いや、*見てもわからない*です。','……あ。*わたし、さっき笑いました*。','え。……*え？*　いいんですか？'][c],{face:c==0?'shock':'smile'});
-    await say('hito','でも、虫、*さわれない*んですけど……。',{face:'sad'});await say('me','*さわれなくても、大丈夫！* 必要なのは、*帽子と網*だけ。');await say('me','大隈像の前に、*もう1本*あるんだ。いつか、だれか来ると思って。');
-    await fade(()=>{A.unpin();start(326,1424,-1.57);bring('hito',324.5,1426).look=P});const it=item(341,1423,'麦わら帽子と、もう1本の網',0xffd75e,.5);goal('大隈像の前の、帽子と網をとる');await until(()=>it.got);follow('hito');await say('me','はい。*麦わら帽子*と、*網*。……うちの制服！');gear('hito',true);A.se('stamp');A.burst(cast.get('hito').x,cast.get('hito').y+1.6,cast.get('hito').z,1);cast.get('hito').name='最初の仲間';
-    await say('hito','……どうですか。',{face:'shy'});const d=await ask('hito','……変じゃないですか？',['変だよ。だから、いい','にあってる！','世界でふたりだけの制服だ'],'shy');await say('hito',['あははっ。……*それ、いちばんうれしい*かも。','……えへへ。','*ふたりだけ*。……悪くないですね。'][d],{face:'grin',ge:'cheer'});front();await catchN(any,2,'ふたりで、2匹とる');
-    await say('hito','隊長！　いま、向こうの人、*笑ってました*！',{face:'grin',ge:'point'});await say('me','*隊長*……。そうか。ふたりいると、*隊*なんだ。');await done(1,'仲間、1人。\n網が2本になると、\n昼休みが、急にせまくなった。')};
-  // ================= 3: the officers
-  C[2]=async()=>{A.setT('noon');start(341,1425,0);band.play('march');kit('ryoma','tsuka','daito','kouki','hito');const r=bring('ryoma',349,1422),t=bring('tsuka',318,1424),k=bring('daito',300,1421);r.look=P;await card('ぼくらの話 3','そろった');
-    await say('me','聞かれて、答えて、帽子をわたして。……気づいたら、*仲間がふえてた*。');await K.S.find('帽子がまっすぐな人に会う','隊長、こっちです',r);
-    await say('ryoma','隊長。帽子、よし。網、よし。……*隊長の帽子だけ、曲がってます*。',{face:'serious',ge:'point'});await say('me','……*副隊長*、たのむ。');await say('ryoma','はい。*笑顔も、よし*。',{face:'smile'});r.name='副隊長 りょうま';A.se('stamp');A.toast('副隊長　りょうま','',1700);follow('ryoma');
-    await K.S.find('木かげで考えている人に会う','……ふむ',t);await say('tsuka','人が来るのは、*12時20分から*。通るのは、*食堂の前*。……つまり。',{face:'serious',ge:'think'});const c=await ask('tsuka','ここで虫を取れば、どうなると思います？',['全員に見られる','虫が、にげる','おなかがすく'],'calm');await say('tsuka',['*全員が、笑います。* ……計算どおりです。','にげた虫を追えば、*もっと見られます*。……計算どおりです。','……それは、*計算に入れてませんでした*。'][c],{face:c==2?'shock':'smile'});await say('me','*軍師*だ……！');t.name='軍師 つかけん';A.se('stamp');A.toast('軍師　つかけん','',1700);follow('ryoma','tsuka');
-    for(const q of[['ageha',312,1424,3],['mon',318,1426,3]])PIN(...q);await K.S.find('走りまわっている人に会う','うおおおお！',k);A.scatter();await say('daito','隊長！！ *突撃、してもいいですか！！*',{kind:'shout',face:'grin',ge:'cheer'});await say('me','え、うん。');await walk('daito',[[312,1425],[324,1425.5],[313,1423.5]],6.6);await say('daito','*虫、ぜんぶにげました！！*',{kind:'shout',face:'grin'});await say('ryoma','……*特攻隊長*、ですね。',{face:'calm'});k.name='特攻隊長 だいと';A.se('stamp');A.toast('特攻隊長　だいと','',1700);follow('ryoma','tsuka','daito');
-    const o=beside('kouki',3,Math.PI);A.talk.mark(o,'！');await say('kouki','あの！　*自分も、やります！！*',{kind:'shout',face:'grin'});await say('me','お、なにができる？');await say('kouki','*なんでもやります！！*　虫も！　荷物も！　明日も！',{kind:'shout',face:'grin',ge:'cheer'});await say('tsuka','役職は……*やる気*、でいいのでは。',{face:'calm',ge:'think'});A.se('stamp');A.toast('やる気　こうき','',1700);follow('ryoma','tsuka','daito','kouki');
-    front();await catchN(any,3,'みんなで、3匹とる');await done(2,'隊長、副隊長、軍師、特攻隊長。\nそれと、やる気。\nひとつも、欠けてない。')};
-  // ================= 4: an empty place
-  C[3]=async()=>{A.setT('eve');start(341,1425,0);band.play('dusk');kit('ryoma','tsuka','kouki');const r=bring('ryoma',345,1422),k=bring('kouki',337,1422);r.look=k.look=P;await card('ぼくらの話 4','空いた席');
-    await say('ryoma','隊長。*特攻隊長*、海外に着いた……はず、です。',{face:'calm'});await say('me','はず？');await say('ryoma','連絡が、*ありません*。',{face:'serious'});await say('kouki','えっ、*行方不明*！？',{kind:'shout',face:'shock'});await say('me','……あいつのことだ。*虫、追いかけてる*だけだよ。');await say('kouki','じゃあ、だいとさんのぶんも、*自分が走ります！！*',{face:'grin',ge:'cheer'});
-    follow('ryoma','kouki');for(const q of[['tsuku',313,1420,6],['abura',326,1421,5],['nii',330,1424,6]])PIN(...q);await catchN(any,2,'だいとのぶんも、2匹とる');
-    const t=bring('tsuka',296,1424);t.name='軍師 つかけん';await say('ryoma','そういえば、*軍師*は……？',{face:'def'});await K.S.find('ひとりでいる、つかけんのところへ','……',t);for(const id of['ryoma','kouki'])cast.get(id).follow=0;
-    await say('tsuka','……隊長。じつは、ひとつ、*計算が合わない*んです。',{face:'sad'});await say('tsuka','*文化構想学部*に、転部したいんです。……*本キャン*に、行くことになる。',{face:'serious'});await say('me','*本キャン*か……！',{kind:'shout'});await say('tsuka','本キャンから、ここの12時20分に、*まにあう方法がない*。何回計算しても。',{face:'sad',ge:'think'});
-    const c=await ask('tsuka','……どうしたら、いいと思いますか。',['行ってこい。応援する','昼休みは、12時20分だぞ','さみしい。でも、行け'],'shy');await say('me',['やりたいことが、あるんだろ。……*行ってこい*。','時間は、変えない。*いつ来ても、わかる*ように。','さみしいに、*決まってる*。……でも、行け。'][c]);await say('me','帽子は、*持ってけ*。本キャンでも、*虫取り隊の軍師*だ。');await say('tsuka','…………。本キャンに、虫、いますかね。',{face:'smile'});await say('me','*さがすのが、軍師の仕事*だろ。');
-    await say('tsuka','……計算、しなおします。*休みの日なら、来られます*。',{face:'grin'});cast.get('tsuka').look=null;follow('tsuka','ryoma','kouki');await reach('みんなで、大隈像の前へもどる',341,1424,3.5);free();await sec(3);await say('kouki','だいとさーーん！！　*見てますかーー！！*',{kind:'shout',face:'grin',ge:'wave'});await say('ryoma','見てないと思います。',{face:'calm'});
-    await done(3,'空いた席は、空けておく。\nいつ帰ってきても、\n12時20分なら、ここにいる。')};
-  // ================= 5: what it is for
-  C[4]=async()=>{A.setT('noon');start(341,1425,0);band.play('march');kit('ryoma','tsuka','kouki','hito');const L=['ryoma','tsuka','kouki','hito'];cast.get('ryoma').name='副隊長 りょうま';L.forEach((id,i)=>{bring(id,[345,337,349,333][i],1421.8).look=P});cast.get('hito').name='最初の仲間';await card('ぼくらの話 5','まちがいない');
-    await say('me','*12時20分*。……集合！！',{kind:'shout'});await say('kouki','*はい！！！*',{kind:'shout',face:'grin',ge:'cheer'});await say('hito','はーい。',{face:'smile'});await say('me','……返事が、*返ってくる*。それだけで、もう、すごい。');follow(...L);front();await catchN(any,3,'食堂の前で、3匹とる');
-    gear('fresh',false);const s=bring('fresh',345,1426);await K.S.find('こっちを見ている人に、声をかける','あ……',s);await say('fresh','あ、あの。新入生、なんですけど。',{face:'shy'});await say('fresh','サークル、*どこに入ればいいか*、わからなくて。知り合いも、まだ、いなくて……。',{face:'sad'});
-    const c=await ask('fresh','ここって……どんなサークル、ですか？',['虫取りをして、みんなを笑顔にする','友だちができる','入ればわかる'],{face:'shy'});await say('ryoma',['*奉仕活動*も、あります。','それは、*保証します*。','隊長、*説明になってません*。'][c],'calm');await say('hito','わたしもね、*最初は聞いただけ*だったんだ。何してるんですか、って。',{face:'smile'});
-    await say('me','*サークルで迷ったら、ここ。*');await say('me','友だちができて、毎日が楽しくて。……*まちがいない*。それを、所キャンの*常識*にするんだ。');await say('fresh','……虫、さわれないんですけど。',{face:'shy'});await say('kouki','*さわれなくても、大丈夫です！！*',{kind:'shout',face:'grin'});
-    const it=item(341,1423,'麦わら帽子と、網',0xffd75e,.5);goal('新しい帽子と網をとる');await until(()=>it.got);goal('');await fade(()=>{A.unpin();start(341,1425,0);L.forEach((id,i)=>{bring(id,[345,337,349,333][i],1421.8).look=P});bring('fresh',341,1422).look=P});await say('me','はい。*麦わら帽子*と、*網*。……*ようこそ*。');A.burst(s.x,s.y+1.6,s.z,1.2);A.se('stamp');gear('fresh',true);await say('fresh','……*はい！*',{face:'grin',ge:'cheer'});
-    await say('kouki','隊長！　いつか、*とこ祭もこえましょう！！*',{kind:'shout',face:'grin'});await say('ryoma','……実行委員の人もいるので、*もう少し小さい声*で。',{kind:'whis',face:'calm'});await say('tsuka','まだ小さなサークルです。……でも、*計算では、いけます*。',{face:'smile',ge:'think'});await say('me','よし。じゃあ、*今日の活動*、はじめるぞ！');
-    await done(4,'ひとりで立った場所に、\nいまは、みんながいる。\nつづきは、今日の12時20分。')};
+  const day=async(n,f)=>{await fade(()=>{A.unpin();f()});A.toast(`${n}日目`,'',1500)};
+  const queue=(X=345,Y=1427)=>{const a=bring('toorib',X,Y),b=bring('tooric',X+2.4,Y+.6);a.look=b.look=P;return a};
+  const U=(t,o)=>say('toorib',t,o),R=(t,o)=>say('tooric',t,o),AS=(t,o)=>say('me',t,o),RY=(t,o)=>say('ryoma',t,o),TS=(t,o)=>say('tsuka',t,o),KO=(t,o='grin')=>say('kouki',t,{kind:'shout',face:'grin',...(typeof o=='string'?{}:o)}),DA=t=>say('daito',t,{kind:'shout',face:'grin'}),HI=(t,o)=>say('hito',t,o);
+  // ================= 1
+  C[0]=async()=>{A.setT('noon');start(341,1424,0);band.play('walk');await card('ぼくらの話 1','集合');
+    await AS('集合ー');await sec(2);await AS('よし');await reach('食堂の前へ行く',326,1424,4);queue();for(const q of[['min',313,1420,5],['mon',330,1424,3],['shio',318,1426,3]])PIN(...q);
+    await U('なにあれ','def');await R('虫取りじゃない？','calm');await U('大学で？','shock');await R('なんかの実習とか');await U('食堂の前で？');await R('じゃあ違うか');await catchN(any,1,'虫を1匹とる');
+    await day(2,()=>{start(330,1424,1.2);queue();front()});await U('今日もいる');await R('里山保全論？',{ge:'think'});await U('里山ないじゃん');await R('うしろ、全部そうだよ',{ge:'point'});await U('あ、ほんとだ','shock');await catchN(any,1,'虫を1匹とる');
+    await day(3,()=>{start(352,1392,2.9);queue()});await U('今日、いなくない？');await R('休講？');await U('休講とかあんの');await reach('走って、食堂の前へ',334,1424,5);await AS('すいません、寝坊しました');await U('え、うちらに言った？','shock');await R('出席とってると思われてる');
+    await day(4,()=>{start(330,1424,1.2);queue();front()});await catchN(any,2,'虫を2匹とる');await U('あれ、単位出んのかな');await R('出ないでしょ','calm');await U('出ないのに毎日来てんの？','shock');await R('うちら、出るのに行ってないよ','calm');await U('やめて','sad');
+    await done(0,'参加者　1人\n備考　寝坊1')};
+  // ================= 2
+  C[1]=async()=>{A.setT('noon');start(341,1423.5,0);band.play('walk');await card('ぼくらの話 2','大隈さん');view.yaw=Math.PI;P.h=0;
+    const u=queue(346,1427.5);await AS('どうもー、よろしくお願いしますー');await sec(1.6);await AS('いや、なんでだよ');await sec(1.4);
+    await R('だれに言ってんの');await U('大隈さんじゃない？');await R('大隈さん、ボケたの？','shock');await U('間が長いね');
+    await K.S.find('見ていた2人に話しかける','こっち来た',u);await AS('見てました？');await U('見てないです','serious');await R('見てました','calm');const c=await K.S.pick(['どうでした？','どっちがおもしろかったですか','もう1本やります']);await AS(['どうでした？','どっちがおもしろかったですか','もう1本やります'][c]);await R(['大隈さんのほうが、落ち着いてました','大隈さん','あ、うどんのびるんで'][c],'calm');if(c==2)await U('のびるの、わたしのなんだけど','angry');
+    const b=PIN('abura',341,1419,1.6);await sec(.4);await AS('あ');await U('大隈さんにセミとまってる',{ge:'point'});await R('網かまえてるよ','shock');await U('え、大隈さんに？');await R('退学じゃない？','serious');await catchN(any,1,'大隈さんのセミを、そっととる');await AS('セーフ');await U('なにが');
+    front();await AS('大隈さん、ありがとうございました');await R('コンビなんだ','smile');await catchN(any,2,'虫を2匹とる');await U('ねえ、いま、ちょっと笑ってなかった？');await R('だれが');await U('大隈さん','serious');await R('こわいこわい','shock');
+    await done(1,'参加者　1人（大隈さんを入れて2人）\n備考　怒られてない')};
+  // ================= 3
+  C[2]=async()=>{A.setT('noon');start(405,503,2.2);band.play('walk');gear('hito',false);await card('ぼくらの話 3','インタビュー調査法');for(const q of[['abura',350,512,9],['min',375,508,10],['kana',395,512,9],['kama',402,508,6]])PIN(...q);
+    await catchN(any,2,'101号館の裏で、2匹とる');const h=bring('hito',P.x>A.wx(380)?372:392,506);h.look=P;A.talk.mark(h,'！');await K.S.find('呼ばれているほうへ行く','すいませーん',h);
+    await HI('何してるんですか');let c=await K.S.pick(['虫取りです','仕事です','逆に、何に見えます？']);await AS(['虫取りです','仕事です','逆に、何に見えます？'][c]);await HI(['ですよね','え、時給いくらですか','就活、だめだった人'][c],c==1?'shock':'calm');
+    await HI('インタビュー調査法の課題で、変な人に話を聞かないといけなくて');await AS('変な人って言いました？');await HI('言ってないです','serious');await HI('いつからやってるんですか',{ge:'think'});await AS('6月28日');await HI('きっかけは');await AS('網が売ってた');await HI('ほかには');await AS('いや、売ってたから');await HI('これ、レポート2000字いけるかな……','sad');
+    await AS('持ってみます？');gear('hito',true);cast.get('hito').m.straw.visible=false;await HI('え、いいです、虫むりなんで','shock');await HI('……意外と軽い');await sec(.5);A.se('smash');A.burst(h.x,h.y+1.3,h.z,.8);await HI('とれた！　え、どうしよう！　これどうするんですか！',{kind:'shout',face:'shock'});await AS('かご、かご');await HI('かごどこ！！',{kind:'shout',face:'shock'});
+    await fade(()=>{A.unpin();start(330,1424,1.2);queue();bring('hito',326,1423).look=P;front()});A.toast('次の週','',1500);await AS('あれ、課題は？');await HI('出しました','calm');await AS('じゃあ、なんで帽子かぶってるんですか');gear('hito',true);await HI('再提出で','shy');follow('hito');await U('ふえてる','shock');await R('グループワークになった');await catchN(any,2,'ふたりで、2匹とる');
+    await done(2,'参加者　2人\n備考　1人は再提出')};
+  // ================= 4
+  C[3]=async()=>{A.setT('noon');start(341,1425,0);band.play('march');kit('hito','ryoma','tsuka','daito','kouki');for(const id of['ryoma','tsuka','daito','kouki'])gear(id,false);const r=bring('ryoma',349,1422),t=bring('tsuka',318,1424),d=bring('daito',300,1421);await card('ぼくらの話 4','そろった');
+    await K.S.find('りょうまに会う','あさとー',r);await RY('それ、なに');await AS('網');await RY('見ればわかる。なんで持ってんの');await AS('買った');await RY('だからなんで');await AS('りょうまのもあるよ');await RY('なんであんの','shock');gear('ryoma',true);A.se('stamp');A.toast('副隊長　りょうま','聞いてない',1900);await RY('え、いま、なんか決まった？');follow('ryoma');
+    await K.S.find('つかけんに会う','うわ、ほんとにやってる',t);await AS('つかけん、軍師やって');await TS('軍師ってなにすんの','grin');await AS('作戦たてる');await TS('じゃあ、食堂の前で待つ',{ge:'think'});await AS('なんで？');await TS('おなかすいたから','calm');await AS('採用');await TS('いいんだ','shock');gear('tsuka',true);A.se('stamp');A.toast('軍師　つかけん','作戦：食堂の前で待つ',1900);follow('ryoma','tsuka');
+    queue();await U('金髪の人、入ったね');await R('虫、寄ってきそう');await U('あ、帽子でかくした','shock');
+    PIN('ageha',312,1424,3);await K.S.find('だいとに会う','とってきます！！',d);A.scatter();await walk('daito',[[312,1425],[324,1425.5],[313,1423.5]],6.6);await DA('チョウ、思ったより速いです！！');await RY('手ぶらじゃん');await DA('網、忘れました！！');await RY('スポ科、こういう人ばっかりだと思われるから、やめて','sad');gear('daito',true);A.se('stamp');A.toast('特攻隊長　だいと','足は速い',1900);follow('ryoma','tsuka','daito');
+    const o=beside('kouki',3,Math.PI);A.talk.mark(o,'！');await KO('はじめまして！！　t;Mのこうきです！！',{ge:'cheer'});await RY('昨日もいたじゃん、練習','calm');await KO('あらためて！！');await KO('自分、なにやればいいですか！！');await AS('とりあえず、水飲んで');await KO('はい！！');gear('kouki',true);A.se('stamp');A.toast('こうき','水を飲む係',1900);follow('ryoma','tsuka','daito','kouki');
+    front();await catchN(any,3,'みんなで、3匹とる');await KO('飲みました！！');await TS('まだ飲んでたの？','shock');
+    await done(3,'参加者　6人\n備考　こうき、水飲みすぎ')};
+  // ================= 5: t;M (no insects on the court)
+  C[4]=async()=>{A.setT('morn');start(501,389,.24);band.play('walk');const L=['ryoma','tsuka','kouki'];L.forEach((id,i)=>{gear(id,false);bring(id,[504,498,507][i],[394,394,391][i]).look=P});await card('ぼくらの話 5','ラケットは');
+    await RY('あさと、ラケットは？');await AS('これ');await RY('網じゃん');await TS('テニスコートに網持ってきた人、はじめて見た','grin');const c=await K.S.pick(['ネットがいるって聞いて','ガット張りかえた','打てる打てる']);await AS(['ネットがいるって聞いて','ガット張りかえた','打てる打てる'][c]);await (c==0?TS('ネットはあるよ。真ん中に',{ge:'point'}):c==1?RY('張りかえすぎ'):KO('見たいです！！'));
+    await RY('とりあえず、球ひろって');const it=[[497,396],[508,398],[503,402],[496,403]].map(q=>item(...q,'テニスボール',0xd8ee4a,.2));goal('ボールを4つ、ひろう');await until(()=>{const n=it.filter(o=>o.got).length;sub(`${n} / 4`);return n==4});goal('');for(const id of L)cast.get(id).look=P;
+    await KO('いきます！！　サーブ！！',{ge:'cheer'});A.se('smash');await sec(.7);A.se('got');A.burst(P.x,P.y+1.6,P.z,.7);await sec(.6);await RY('いま、とった？','shock');await AS('とった');await TS('テニスって、とったらだめなんだよ','calm');await KO('すごいです！！');await RY('すごくない','serious');await KO('もう1球！！');await RY('とるから、だめ');
+    await TS('あ、12時10分','shock');await AS('集合！');await RY('ここにいるじゃん、全員');await AS('走れ！');
+    await fade(()=>{A.setT('noon');start(352,1390,2.9);L.forEach((id,i)=>{gear(id,id!='tsuka');bring(id,[354,350,356][i],[1386,1385,1383][i])});cast.get('tsuka').m.straw.visible=true;follow('kouki','ryoma','tsuka')});band.play('march');await reach('大隈像の前まで走る',341,1424,3.5);queue(346,1427.5);
+    await KO('12時20分、ぴったりです！！');await RY('つかけん、網は？');await TS('ラケット持ってきちゃった','sad');await U('今日、1人ちがう');await R('バドミントンじゃない？','calm');front();await catchN(any,2,'虫を2匹とる');await TS('ラケットって、虫とれないね');await AS('ガット張りかえたら？');
+    await done(4,'参加者　4人\n備考　網3、ラケット1')};
+  // ================= 6
+  C[5]=async()=>{A.setT('eve');start(341,1425,0);band.play('dusk');const L=['ryoma','tsuka','kouki'];kit(...L);gear('iin',false);L.forEach((id,i)=>{bring(id,[345,337,349][i],1421.8).look=P});await card('ぼくらの話 6','売らない');
+    const w=bring('iin',330,1425);w.look=P;A.talk.mark(w,'！');await say('iin','ねえ、とこ祭の看板はこぶの手伝って','sad');await RY('何枚？');await say('iin','ぜんぶ','calm');await RY('枚数で言って');await KO('やります！！');await RY('枚数聞いてからにして','sad');follow(...L,'iin');
+    const it=[[326,1424,'とこ祭の看板'],[312,1425,'とこ祭の看板　2枚目'],[352,1412,'段ボール（なぞ）']].map(q=>item(q[0],q[1],q[2],0xffb24a,.5));goal('荷物を3つ、集める');await until(()=>{const n=it.filter(o=>o.got).length;sub(`${n} / 3`);return n==3});
+    await say('iin','網、置いてきたら？');const c=await K.S.pick(['これがないと、手がさびしい','看板のほうを置いていく','なにかいるかもしれない']);await AS(['これがないと、手がさびしい','看板のほうを置いていく','なにかいるかもしれない'][c]);await say('iin',['いま、両手ふさがってるけど','運んで','とこ祭に？'][c],c==1?'angry':'def');
+    await reach('荷物を、坂の上へ運ぶ',362,1360,4);const q=queue(365,1354);await U('看板の人たち、網持ってない？');await R('里山保全論の出店じゃない？',{ge:'think'});await U('なに売るの');await R('カブトムシ？');await U('買う','grin');await say('iin','売らないから！',{kind:'shout',face:'angry'});await AS('いくらまで出せます？');await say('iin','売らないから！！',{kind:'shout',face:'angry'});await KO('自分も、ほしいです！！');await RY('とりに行くほうだろ');
+    await AS('うち、いつか、とこ祭よりでかくなるから','smile');await say('iin','いま何人？');await AS('7人');await say('iin','とこ祭、何人来ると思ってんの',{ge:'arms'});await AS('8人？');await say('iin','もういい。運んで','calm');await TS('9人じゃない？','grin');await say('iin','運んで！！',{kind:'shout',face:'angry'});
+    await done(5,'参加者　5人　虫　0匹\n備考　売らない')};
+  // ================= 7
+  C[6]=async()=>{A.setT('eve');start(341,1425,0);band.play('dusk');const L=['ryoma','tsuka','kouki'];kit(...L);L.forEach((id,i)=>{bring(id,[345,337,349][i],1421.8).look=P});await card('ぼくらの話 7','送別会');
+    await RY('だいとから連絡きた？');await TS('こない。海外着いたのかな');await KO('写真なら1枚きました！！');await RY('見せて');await KO('空です！！');await RY('どこの？');await KO('空です！！');await RY('うん、もういいや','calm');follow(...L);for(const q of[['tsuku',313,1420,6],['abura',326,1421,5],['nii',330,1424,6]])PIN(...q);await catchN(any,2,'だいとのぶんも、2匹とる');
+    await TS('ぼく、来年いないかも','calm');await RY('え、なんで','shock');await TS('文キャン行きたくて。転部');await KO('虫取りは！？');await TS('アカペラもっとやりたいんだよね、本キャンで');await KO('虫取りは！？');await TS('いま、しゃべってるから','sad');await RY('昼休み、来れなくなるじゃん','sad');await TS('そう。それが、ふつうに、さみしい','shy');
+    const c=await K.S.pick(['文キャンにも、虫いる？','セミとハモればいいじゃん','帽子は返して']);await AS(['文キャンにも、虫いる？','セミとハモればいいじゃん','帽子は返して'][c]);await TS(['知らないけど、たぶん、だれもとってない','やったことある。セミ、主旋律とってくる','ひどくない？'][c],'grin');
+    await TS('まあ、受かるまでは来るよ','smile');await RY('落ちたら？');await TS('……来るよ','calm');await RY('どっちにしろ来るじゃん');
+    await KO('送別会しましょう！！');await TS('まだ受けてない');await KO('色紙、書きました！！',{ge:'give'});await TS('早いって','shock');await sec(.5);await TS('1人だけ「さようなら」って書いてる');await RY('こうき');await KO('はい！！');
+    cast.get('tsuka').look=null;const go=walk('tsuka',[[350,1412],[358,1392],[361,1370]],1.5);await sec(3.2);await KO('さようならーー！！',{ge:'wave'});await RY('明日もいるよ','calm');await say('tsuka','まだ受けてないってー！',{kind:'shout'});
+    await done(6,'参加者　4人\n備考　送別会（早い）')};
+  // ================= 8
+  C[7]=async()=>{A.setT('noon');start(341,1425,0);band.play('march');const L=['ryoma','kouki','hito'];kit(...L,'tsuka','daito');gear('fresh',false);L.forEach((id,i)=>{bring(id,[345,349,333][i],1421.8).look=P});await card('ぼくらの話 8','春');
+    await AS('集合ー');await KO('はい！！');const t=bring('tsuka',337,1421.8);t.look=P;await TS('おつかれ','calm');await RY('おつかれ');await sec(1.2);await RY('え、文キャンは？','shock');await TS('ふつうに落ちた','calm');await KO('えっ！！');await RY('色紙あげたじゃん');await TS('返す？');await RY('こうきのだけ返して');await HI('おかえりなさい','smile');await TS('どこも行ってない','grin');
+    const d=bring('daito',352,1398);d.look=P;await walk('daito',[[349,1410],[344,1424.5]],6.6);await DA('ただいま戻りました！！');await RY('どこ行ってたの','shock');await DA('わかんないです！！');follow('ryoma','tsuka','kouki','daito','hito');
+    queue();front();await reach('食堂の前へ行く',326,1424,4);await U('あの金髪、いなくなったんじゃなかった？');await R('再履じゃない？','calm');await catchN(any,2,'虫を2匹とる');
+    const s=bring('fresh',340,1427);await K.S.find('新入生に話しかける','あの、すいません',s);await say('fresh','サークル、さがしてて','shy');await RY('ここ以外にも、いっぱいあるよ','calm');await TS('正直だな','grin');await say('fresh','ここって、なにするんですか');const c=await K.S.pick(['虫取り','昼休みをつぶす','やってみる？']);await AS(['虫取り','昼休みをつぶす','やってみる？'][c]);await say('fresh',['え、それだけですか','え、だけですか','いや、虫はちょっと'][c],'shock');await HI('わたしも、虫むりだよ','smile');
+    await say('fresh','友だち、できますか','shy');await TS('落ちたのに来てる人いるよ',{ge:'think',face:'grin'});await RY('自分で言うんだ');await KO('自分は、毎日います！！');await RY('こわがってるから','calm');await say('fresh','じゃあ、今日だけ','smile');await RY('みんな、そう言ってた','smile');
+    const it=item(341,1423,'麦わら帽子と、網',0xffd75e,.5);goal('大隈像の前の、帽子と網をとる');await until(()=>it.got);goal('');await fade(()=>{A.unpin();start(341,1425,0);['ryoma','tsuka','kouki','daito','hito'].forEach((id,i)=>{bring(id,[345,337,349,353,333][i],1421.8).look=P});bring('fresh',341,1421.8).look=P;gear('fresh',true);queue(334,1427.6)});A.se('stamp');
+    await U('また人ふえてる');await R('あれ、単位出ないんだよ');await U('出ないのに、あんないるの？','shock');await R('行く？','smile');await U('うどん、のびる');await R('もう食べたじゃん','calm');await U('……見学だけ','shy');await walk('toorib',[[338,1424.6]],1.5);await U('すいません、見学だけ');await RY('みんな、そう言ってた','smile');await AS('集合ー');await KO('全員います！！',{ge:'cheer'});
+    await done(7,'参加者　9人\n備考　2人は見学')};
   return C}
