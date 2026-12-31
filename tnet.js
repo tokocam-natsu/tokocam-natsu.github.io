@@ -8,11 +8,11 @@ const roomOf=w=>'tm-'+[...w].map(c=>c.codePointAt(0).toString(16).padStart(4,'0'
 // ---- the wire. window.__tnet is a stand-in for tests
 let ns;export async function room(){if(ns!==undefined)return ns;try{const u=window.__tnet?Promise.resolve(window.__tnet):import('./tpeer.js').then(m=>m.peerRoom);ns=u?await Promise.race([u,new Promise(r=>setTimeout(()=>r(null),12000))]):null}catch{ns=null}if(!ns){const v=null;ns=undefined;return v}return ns}
 export async function connect(w,me){const N=await room();if(!N)throw{code:'none'};let R;try{R=await N.join(roomOf(w))}catch(e){throw{code:e?.code||'none'}}
-  const born=Date.now(),mine={v:1,n:me.n,k:me.k,born};let foe=null,seen=0,dead=false,rtt=.12,last={t:0,at:0},sent=0,full=false;const L={get foe(){return foe},get rtt(){return rtt},get full(){return full},get gone(){return foe?now()-seen>6:false},get dead(){return dead},onfoe:null,ondata:null,first:null,
+  const born=Date.now(),mine={v:2,n:me.n,k:me.k,born};let foe=null,seen=0,dead=false,rtt=.12,last={t:0,at:0},sent=0,full=false,old=false;const L={get foe(){return foe},get old(){return old},get rtt(){return rtt},get full(){return full},get gone(){return foe?now()-seen>6:false},get dead(){return dead},onfoe:null,ondata:null,first:null,
     send(o,force){const t=now();if(!force&&t-sent<.045)return;sent=t;R.presence({...mine,...o,t:r3(t),e:last.t?[last.t,r3(t-last.at)]:null}).catch(e=>{if(/revoked|not_granted|removed|disabled/.test(e?.code||''))dead=true})},
     close(){dead=true;for(const u of un)try{u()}catch{}try{R.leave()?.catch?.(()=>{})}catch{}}};
   // the two who came first play each other; anybody later is told that the court is taken
-  const look=P=>{if(dead)return;const all=P.filter(p=>p.kind!='agent'&&p.presence&&p.presence.v===1).map(p=>({p,b:num(p.presence.born,0,9e15),k:String(p.peer)})).sort((a,b)=>a.b-b.b||(a.k<b.k?-1:1)),i=all.findIndex(q=>q.p.sameTab);full=i>1;if(i<0||full)return;const o=all[1-i];if(!o){if(foe){seen=Math.min(seen,now()-5)}return}
+  const look=P=>{if(dead)return;old=P.some(p=>p.presence?.v===1);const all=P.filter(p=>p.kind!='agent'&&p.presence&&p.presence.v===2).map(p=>({p,b:num(p.presence.born,0,9e15),k:String(p.peer)})).sort((a,b)=>a.b-b.b||(a.k<b.k?-1:1)),i=all.findIndex(q=>q.p.sameTab);full=i>1;if(i<0||full)return;const o=all[1-i];if(!o){if(foe){seen=Math.min(seen,now()-5)}return}
     const d=o.p.presence;if(!foe||foe.peer!=o.k){foe={peer:o.k,n:nick(d.n)};L.first=i==0;seen=now();last={t:0,at:0};L.onfoe?.(foe)}foe.n=nick(d.n);foe.k=String(d.k||'rental');const t=num(d.t,0,1e9);if(t!=last.t){last={t,at:now()};seen=now();if(Array.isArray(d.e)){const v=now()-num(d.e[0],0,1e9)-num(d.e[1],0,60);if(v>=0&&v<4)rtt+=(v-rtt)*.12}L.ondata?.(d)}};
   const un=[R.onPeers(c=>look(c.peers),()=>{dead=true})];L.send({},true);return L}
 // ---- a match whose far side is moved by the other phone
@@ -40,8 +40,8 @@ export class NetMatch extends Match{
   judge(){if(this.by==1){super.judge();return}const b=this.b;if(!this.bounced&&this.now>=b.T){this.bounced=1;this.emit('bounce',{x:b.x1,z:b.z1,out:false,kind:b.kind})}if(this.now>9){this.now=9}}
   moveMe(d,I){if(this.by==0)this.now-=d*(1-(this.stretch||1));super.moveMe(d,I)}
   // only the side the ball came to may say how the point ended
-  point(w,why){super.point(w,why);this.out.p={k:'p',q:this.next_(),w,why,pt:[...this.ev.at(-1).pt],gm:[...this.gm]};this.link.send(this.pack(),true)}
+  point(w,why){const pt=[...this.pt],gm=[...this.gm];super.point(w,why);this.out.p={k:'p',q:this.next_(),w,why,pt,gm};this.link.send(this.pack(),true)}
   told(e){const w=e.w===0?1:0,L=['アウト','ネット','サービスエース','きまった！','スマッシュ！','ナイスショット'],pt=e.pt||[],gm=e.gm||[];this.q=Math.max(this.q,e.q);
-    // take over the other side's count, so both boards always agree
-    this.gm=[num(gm[1],0,9)|0,num(gm[0],0,9)|0];this.pt=[num(pt[1],0,4)|0,num(pt[0],0,4)|0];const g=this.pt[w]>=4;if(g)this.gm[w]=Math.max(0,this.gm[w]-1);this.pt[w]=Math.max(0,this.pt[w]-1);super.point(w,L.includes(e.why)?e.why:'ナイスショット')}
+    // take over the other side's count from before this point and add the point here, so both boards always agree
+    this.gm=[num(gm[1],0,9)|0,num(gm[0],0,9)|0];this.pt=[num(pt[1],0,4)|0,num(pt[0],0,4)|0];super.point(w,L.includes(e.why)?e.why:'ナイスショット')}
 }
